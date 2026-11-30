@@ -1,0 +1,35 @@
+{
+  "topic": "Smart Future Dhaka (Real-Video Veo Stitch Demo)",
+  "genre": "cinematic",
+  "aspect": "9:16",
+  "target_duration": 24,
+  "clips": [
+    {
+      "clip": 1,
+      "act": "Hook",
+      "start": 0.0,
+      "end": 8.0,
+      "duration": 8.0,
+      "file": "clips/clip_01.mp4",
+      "prompt": "Photorealistic 35mm cinema drone shot at golden hour sunrise over a futuristic green Dhaka skyline with sleek solar tramways gliding over lush tree-lined avenues, warm amber sunlight, natural lens flare, smooth aerial push-in, 24fps, no text, no watermark."
+    },
+    {
+      "clip": 2,
+      "act": "Core Story",
+      "start": 8.0,
+      "end": 16.0,
+      "duration": 8.0,
+      "file": "clips/clip_02.mp4",
+      "prompt": "Photorealistic 35mm medium tracking shot, same golden hour warm sunlight. A young Bangladeshi engineer smiling as a sleek white-and-cyan assistant robot hands over a glowing tablet in a sunlit modern glass innovation lab, shallow depth of field, smooth gimbal pan, no text."
+    },
+    {
+      "clip": 3,
+      "act": "Payoff",
+      "start": 16.0,
+      "end": 24.0,
+      "duration": 8.0,
+      "file": "clips/clip_03.mp4",
+      "prompt": "Photorealistic wide sunset shot from a rooftop garden overlooking Dhaka riverfront illuminated by warm reflections and clean glowing bridges, gentle breeze moving leaves, slow cinematic pull-back, inspirational atmosphere, 24fps, no text, no watermark."
+    }
+  ]
+}

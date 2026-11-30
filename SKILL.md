@@ -1,0 +1,52 @@
+---
+name: gemini-video-studio
+description: Create publish-ready videos (15 seconds to 5+ minutes) in any genre — Real/Veo cinematic footage, Funny/Comedy, Robotic/AI/Sci-Fi, Tutorial/How-To, and Educational explainers — in any language (Bangla, English, Hindi, Arabic, etc.) and aspect ratio (9:16, 16:9, 1:1, 4:5). Supports both full code-rendered motion graphics with synthesized music + SFX and Real-Video / Google Veo prompt planning + automated FFmpeg stitching with voiceover auto-ducking and subtitles.
+---
+
+# Gemini Universal Video Studio
+
+Portable, self-contained video creation system built for **Google Gemini** (Custom Gem, Antigravity local skill, and Google Colab).
+CLI entry point: `python scripts/gv.py <command>` (works on Windows, Linux, macOS, and Google Colab).
+
+## Two Production Modes
+
+1. **Real Video / Veo Mode (`--mode real`)** — For photorealistic/live-action videos from **15s to 5min+**:
+   - Plan chapters and 6–8s shots with `gv.py plan --duration <sec> --topic "<topic>"`
+   - Write Character Consistency Bible + Veo prompts (`references/veo-realvideo-guide.md`)
+   - Put generated Veo clips or real footage into `clips/clip_01.mp4 ...`
+   - Stitch into one cohesive MP4 with transitions, original music, SFX, auto-ducked voiceover, and optional subtitles: `gv.py all <project>`
+
+2. **Animated Motion-Graphics Mode (`--mode animated`)** — For stylized code-rendered videos from **15s to 5min+**:
+   - Genres with dedicated prop libraries:
+     - `funny` -> `vc_comedy` (cartoon faces, speech bubbles, bursts, punch shake, squash/stretch)
+     - `robotic` -> `vc_robotics` (robots, circuits, HUD, radar, neural net, holo cards, glitch transition, scanlines)
+     - `tutorial` -> `vc_tutorial` (phone/browser/terminal mockups, animated cursor + click ripple, keycaps, step cards, progress bar)
+     - `educational` -> `vc_edu`, `vc_props`, `vc_books`, `vc_charts`
+   - Built-in synthesized background music (`vc_audio`: 13 mood presets) + synthesized SFX (`vc_sfx`: 12 effects) + voiceover mixing (`--voice`).
+
+## Duration Scaling Rules (15s to 5min+)
+
+| Target Length | Mode A (Real/Veo Clips) | Mode B (Animated Scenes) | Aspect Default |
+|---|---|---|---|
+| **15 sec** | 2–3 clips (5–8s each) | 3–4 scenes (3.5–4.5s each) | `9:16` |
+| **30–60 sec** | 5–8 clips (7–8s each) | 6–10 scenes (5–9s each) | `9:16` |
+| **2–3 min** | 16–24 clips (3–4 chapters) | 16–24 scenes (chaptered) | `16:9` or `9:16` |
+| **4–5 min** | 30–38 clips (5 chapters) | 30–40 scenes (reusable factories) | `16:9` |
+
+## Standard Workflow
+1. Check environment: `python scripts/gv.py doctor`
+2. Initialize project:
+   - Animated: `python scripts/gv.py init NAME --genre funny|robotic|tutorial|educational --duration 60 --size 9:16 --lang bn`
+   - Real/Veo: `python scripts/gv.py init NAME --mode real --genre real --duration 180 --size 16:9 --lang bn`
+3. Write `storyboard.md` first (cues, captions, hero visuals, SFX moments).
+4. Author `scenes.py` (animated) OR generate Veo clips into `clips/` (real).
+5. Preview frames (`gv.py preview NAME 1 0.5,2,4` and `gv.py frames NAME ...`).
+6. Render & verify (`gv.py all NAME`). For 3–5 min animated videos on slow CPUs, render in chunks (`--start 0 --end 60`, etc.) or use `colab_runner.ipynb`.
+
+## Reference Map
+- `references/engine-api.md` — Full Python API for all modules (`vc_core`, `vc_comedy`, `vc_robotics`, `vc_tutorial`, `vc_edu`, `vc_sfx`, `vc_stitch`)
+- `references/design-system.md` — Palettes, typography, layout, and transitions for all 5 genres
+- `references/scene-recipes.md` — Visual metaphors and pacing recipes per genre
+- `references/veo-realvideo-guide.md` — Making seamless 15s–5min Real Videos with Gemini + Veo
+- `references/workflow.md` — Complete CLI commands, `project.json` schema, and long-video tips
+- `references/quality-bar.md` & `references/troubleshooting.md` — QA checklist and fixes

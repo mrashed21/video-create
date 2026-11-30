@@ -1,0 +1,11 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.geojson text eol=lf
+*.srt text eol=lf
+*.txt text eol=lf
+*.ipynb text eol=lf
+*.ttf binary
+*.otf binary
+*.png binary

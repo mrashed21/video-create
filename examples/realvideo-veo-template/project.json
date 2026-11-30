@@ -1,0 +1,19 @@
+{
+  "name": "realvideo_veo_demo",
+  "genre": "real",
+  "mode": "real",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 24,
+  "lang": "bn",
+  "srt": null,
+  "voice": null,
+  "transition": "fade",
+  "quality": "best",
+  "music": {"enabled": true, "preset": "cinematic", "level_db": -26, "seed": 2},
+  "sfx": [
+    {"t": 0.2, "kind": "whoosh", "gain": 0.6},
+    {"t": 8.0, "kind": "whoosh", "gain": 0.5},
+    {"t": 16.0, "kind": "chime", "gain": 0.6}
+  ]
+}

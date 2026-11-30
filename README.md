@@ -1,0 +1,78 @@
+# Gemini Universal Video Studio (`gemini/`)
+
+**Google Gemini**-র জন্য তৈরি একটি সম্পূর্ণ কাস্টম ভিডিও স্টুডিও। এটি দিয়ে আপনি **১৫ সেকেন্ড থেকে ৫ মিনিট (বা তারও বেশি)** দৈর্ঘ্যের **যেকোনো ধরনের ভিডিও** বানাতে পারবেন —
+
+- **Real Video / Google Veo Mode**: রিয়েলিস্টিক/সিনেমাটিক AI ভিডিও ক্লিপ (Veo 3 / ক্যামেরা ফুটেজ) + অটো-স্টিচিং, ট্রানজিশন, ভয়েসওভার অটো-ডাকিং, মিউজিক ও সাবটাইটেল।
+- **Funny / Comedy Mode**: কার্টুন ফেস এক্সপ্রেশন, কমিক স্পিচ বাবল, পাঞ্চলাইন ক্যামেরা শেক, মিম ব্যাজ, ফানি SFX (`boing`, `pop`, `buzzer`)।
+- **Robotic / AI / Sci-Fi Mode**: মডুলার রোবট ক্যারেক্টার, সার্কিট ব্যাকগ্রাউন্ড, HUD/রাডার, নিউরাল নেটওয়ার্ক, গ্লিচ ট্রানজিশন, স্ক্যানলাইন, সাইবার মিউজিক ও SFX (`beep`, `servo`, `glitch`, `zap`)।
+- **Tutorial / How-To Mode**: মোবাইল/ব্রাউজার/টার্মিনাল মকআপ, অ্যানিমেটেড মাউস কার্সর + ক্লিক রিপল, কিবোর্ড কি-ক্যাপ, স্টেপ কার্ড, হাইলাইট রিং, লো-ফাই মিউজিক ও `click`/`ding` SFX।
+- **Educational / Explainer Mode**: হোয়াইটবোর্ড, লাইটবাল্ব, অ্যাটম, গিয়ার, চার্ট/ইনফোগ্রাফিক, প্যারালাক্স ব্যাকগ্রাউন্ড ও অরিজিনাল মিউজিক।
+
+---
+
+## ফোল্ডার স্ট্রাকচার
+
+| ফাইল / ফোল্ডার | কাজ |
+|---|---|
+| `GEM_INSTRUCTIONS.md` | Google Gemini **Custom Gem**-এর Instructions বক্সে সরাসরি কপি-পেস্ট করার প্রম্পট |
+| `GEMINI_MEMORY.txt` | Gemini **Saved Info / Memory**-তে সেভ করার শর্ট রুলস |
+| `SKILL.md` | Antigravity / Gemini Agent-এর জন্য মূল স্কিল ফাইল |
+| `colab_runner.ipynb` | Google Colab-এ ফ্রি Linux + FFmpeg + বাংলা ফন্টসহ ভিডিও রেন্ডার করার নোটবুক |
+| `scripts/gv.py` | মেইন CLI (`doctor`, `init`, `plan`, `preview`, `render`, `music`, `sfx`, `mux`, `stitch`, `verify`, `all`) |
+| `scripts/engine/` | সম্পূর্ণ ভিডিও, প্রপস, মিউজিক, SFX ও রিয়েল-ক্লিপ স্টিচার ইঞ্জিন |
+| `references/` | Gem Knowledge-এ আপলোড করার জন্য API, ডিজাইন সিস্টেম, সিন রেসিপি ও Veo রিয়েল-ভিডিও গাইড |
+| `examples/` | রেডি উদাহরণ (`funny-15s`, `robot-60s`, `tutorial-90s`, `realvideo-veo-template`) |
+
+---
+
+## Google Gemini-তে সেটআপ করবেন কীভাবে?
+
+### ধাপ ১: Gemini Saved Info (Memory)-তে সেভ করুন
+1. `gemini.google.com` -> **Settings** -> **Saved Info** খুলুন।
+2. `GEMINI_MEMORY.txt`-এর লাইনগুলো একে একে যোগ করুন।
+
+### ধাপ ২: একটি Custom Gem তৈরি করুন
+1. `gemini.google.com` -> **Gem Manager** -> **New Gem**।
+2. নাম দিন: **Gemini Universal Video Studio**।
+3. **Instructions** বক্সে `GEM_INSTRUCTIONS.md`-এর পুরো লেখা কপি-পেস্ট করুন।
+4. **Knowledge (Files)**-এ নিচের ফাইলগুলো আপলোড করুন:
+   - `SKILL.md`
+   - `references/engine-api.md`
+   - `references/design-system.md`
+   - `references/scene-recipes.md`
+   - `references/veo-realvideo-guide.md`
+   - `references/workflow.md`
+   - `assets/scene_template.py`
+   - `scripts/gv.py`
+   - `examples/funny-15s/scenes.py`
+   - `examples/robot-60s/scenes.py`
+
+### ধাপ ৩: ভিডিও বানানো শুরু করুন!
+Gem-এ গিয়ে যেকোনো ভাষায় (বাংলা বা English) শুধু বলুন:
+- *"১৫ সেকেন্ডের একটা মজার (Funny) বাংলা রিল বানাও — টপিক: অফিসের সোমবার সকাল"*
+- *"৩ মিনিটের একটা Real Video বানাও (Veo Mode) — টপিক: ভবিষ্যতের স্মার্ট ঢাকা শহর"*
+- *"৯০ সেকেন্ডের একটা Python Tutorial ভিডিও বানাও 16:9 ফরম্যাটে"*
+- *"৫ মিনিটের একটা Robotic/AI Documentary বানাও"*
+
+---
+
+## পিসি (Windows/Linux) বা Google Colab-এ রেন্ডার করা
+
+### লোকাল পিসিতে:
+```bash
+python scripts/gv.py doctor
+python scripts/gv.py init my_short --genre funny --duration 15 --size 9:16 --lang bn
+python scripts/gv.py preview my_short 1 0.5,2.0,3.8
+python scripts/gv.py all my_short
+```
+
+### Real Video / Veo ক্লিপ জোড়া লাগাতে (১৫ সেকেন্ড – ৫ মিনিট):
+```bash
+python scripts/gv.py init my_real_vid --mode real --genre real --duration 180 --size 9:16 --lang bn
+# clips/ ফোল্ডারে Veo বা ক্যামেরার clip_01.mp4, clip_02.mp4 ... রাখুন
+python scripts/gv.py all my_real_vid
+```
+
+### Google Colab-এ:
+1. পুরো `gemini/` ফোল্ডারটি Google Drive-এ (`MyDrive/gemini`) আপলোড করুন।
+2. `colab_runner.ipynb` Google Colab-এ ওপেন করে সেলগুলো রান করুন।

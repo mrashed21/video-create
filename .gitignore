@@ -1,0 +1,38 @@
+# Rendered video, audio & temporary outputs
+out/
+**/out/
+vframes/
+**/vframes/
+_stitch_tmp/
+**/_stitch_tmp/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.aac
+preview_*.png
+verify_sheet.png
+frames.png
+run.log
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Secrets & local environment overrides
+.env
+.env.local
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

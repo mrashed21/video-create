@@ -1,0 +1,21 @@
+{
+  "name": "funny_monday_15s",
+  "genre": "funny",
+  "mode": "animated",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 15,
+  "lang": "bn",
+  "cues": [[0.0, 4.7], [5.0, 9.7], [10.0, 14.7]],
+  "scenes": "scenes.py",
+  "transition": "punch_zoom",
+  "end": "white",
+  "quality": "best",
+  "music": {"enabled": true, "preset": "quirky", "level_db": -22, "seed": 3},
+  "sfx": [
+    {"t": 0.35, "kind": "pop", "gain": 0.85},
+    {"t": 5.3, "kind": "boing", "gain": 0.9},
+    {"t": 10.4, "kind": "buzzer", "gain": 0.7},
+    {"t": 12.2, "kind": "chime", "gain": 0.8}
+  ]
+}

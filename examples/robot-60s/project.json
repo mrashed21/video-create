@@ -1,0 +1,24 @@
+{
+  "name": "robot_ai_60s",
+  "genre": "robotic",
+  "mode": "animated",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 60,
+  "lang": "bn",
+  "cues": [
+    [0.0, 14.6], [15.0, 29.6], [30.0, 44.6], [45.0, 59.6]
+  ],
+  "scenes": "scenes.py",
+  "transition": "glitch",
+  "end": "black",
+  "post": {"vignette": 0.12, "grain": 1.2, "scanlines": true},
+  "quality": "best",
+  "music": {"enabled": true, "preset": "cyber", "level_db": -25, "seed": 9},
+  "sfx": [
+    {"t": 0.4, "kind": "servo", "gain": 0.8},
+    {"t": 15.1, "kind": "glitch", "gain": 0.75},
+    {"t": 30.2, "kind": "beep", "gain": 0.75},
+    {"t": 45.2, "kind": "zap", "gain": 0.8}
+  ]
+}
