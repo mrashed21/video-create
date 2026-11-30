@@ -7,6 +7,7 @@
 - **Robotic / AI / Sci-Fi Mode**: মডুলার রোবট ক্যারেক্টার, সার্কিট ব্যাকগ্রাউন্ড, HUD/রাডার, নিউরাল নেটওয়ার্ক, গ্লিচ ট্রানজিশন, স্ক্যানলাইন, সাইবার মিউজিক ও SFX (`beep`, `servo`, `glitch`, `zap`)।
 - **Tutorial / How-To Mode**: মোবাইল/ব্রাউজার/টার্মিনাল মকআপ, অ্যানিমেটেড মাউস কার্সর + ক্লিক রিপল, কিবোর্ড কি-ক্যাপ, স্টেপ কার্ড, হাইলাইট রিং, লো-ফাই মিউজিক ও `click`/`ding` SFX।
 - **Educational / Explainer Mode**: হোয়াইটবোর্ড, লাইটবাল্ব, অ্যাটম, গিয়ার, চার্ট/ইনফোগ্রাফিক, প্যারালাক্স ব্যাকগ্রাউন্ড ও অরিজিনাল মিউজিক।
+- **High-End 3D Cinema Mode (`remotion-studio/`)**: **Remotion + Three.js + React Three Fiber** দিয়ে রিয়েল ৩ডি রিগড হিউম্যান ক্যারেক্টার (`.glb` — Avaturn, MakeHuman/MPFB, Mixamo, Blender), ARKit ফেসিয়াল এক্সপ্রেশন (হাসি, চোখের পাতা পড়া), ৩-পয়েন্ট সিনেমা লাইটিং ও শ্যাডোসহ প্রিমিয়াম 3D ভিডিও।
 
 ---
 
@@ -14,6 +15,7 @@
 
 | ফাইল / ফোল্ডার | কাজ |
 |---|---|
+| `remotion-studio/` | **High-End 3D Remotion + Three.js স্টুডিও** (রিয়েল ৩ডি রিগড হিউম্যান `.glb` ক্যারেক্টার, সিনেমা লাইটিং ও 3D অ্যানিমেশন) |
 | `GEM_INSTRUCTIONS.md` | Google Gemini **Custom Gem**-এর Instructions বক্সে সরাসরি কপি-পেস্ট করার প্রম্পট |
 | `GEMINI_MEMORY.txt` | Gemini **Saved Info / Memory**-তে সেভ করার শর্ট রুলস |
 | `SKILL.md` | Antigravity / Gemini Agent-এর জন্য মূল স্কিল ফাইল |

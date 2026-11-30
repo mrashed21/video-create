@@ -17,6 +17,12 @@ verify_sheet.png
 frames.png
 run.log
 
+# Node.js & Remotion Studio dependencies / caches
+node_modules/
+**/node_modules/
+.remotion/
+**/.remotion/
+
 # Python caches & virtual environments
 __pycache__/
 *.py[cod]
