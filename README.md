@@ -75,6 +75,15 @@ python scripts/gv.py init my_real_vid --mode real --genre real --duration 180 --
 python scripts/gv.py all my_real_vid
 ```
 
+### High-End অটো-3D সিনেমা ভিডিও (Remotion + Three.js + Real Mocap):
+```powershell
+cd remotion-studio
+# সরাসরি SRT বা JSON থেকে সিন অটো-সিলেক্ট করে 3D ভিডিও:
+node scripts/generate-3d.mjs --spec examples/constitution_auto_3d.json --out out/constitution_3d.mp4
+# ব্রাউজারে লাইভ 3D স্টুডিও এডিটর খুলতে:
+npm run studio
+```
+
 ### Google Colab-এ:
 1. পুরো `gemini/` ফোল্ডারটি Google Drive-এ (`MyDrive/gemini`) আপলোড করুন।
 2. `colab_runner.ipynb` Google Colab-এ ওপেন করে সেলগুলো রান করুন।

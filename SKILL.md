@@ -8,15 +8,20 @@ description: Create publish-ready videos (15 seconds to 5+ minutes) in any genre
 Portable, self-contained video creation system built for **Google Gemini** (Custom Gem, Antigravity local skill, and Google Colab).
 CLI entry point: `python scripts/gv.py <command>` (works on Windows, Linux, macOS, and Google Colab).
 
-## Two Production Modes
+## Three Production Modes
 
-1. **Real Video / Veo Mode (`--mode real`)** — For photorealistic/live-action videos from **15s to 5min+**:
+1. **High-End Auto-3D Cinema Mode (`remotion-studio/`)** — **DEFAULT for best-quality 3D humans & cinema output**:
+   - Powered by **Remotion + Three.js + React Three Fiber** with **7 rigged 3D `.glb` characters** (`avatarsdk.glb`, `avaturn.glb`, `brunette.glb`, `Michelle.glb`, `Soldier.glb`, `Xbot.glb`, `RobotExpressive.glb`, plus `CuteRobot3D`), **12 real motion-capture `.glb` animations** (`walk`, `talk_explain`, `talk_discuss`, `talk_passionate`, `express_happy`, `express_laugh`, `express_wave`, `idle`, `dance`, `jog`), and **8 auto-selected 3D environments** (`constitution_hall`, `voting_booth`, `justice_court`, `policy_office`, `economy_market`, `dhaka_street`, `sunset_street`, `tech_studio`).
+   - Run 1 command to auto-select scenes, characters, real mocap movements & camera angles directly from SRT, JSON spec, or prompt:
+     `node remotion-studio/scripts/generate-3d.mjs --srt <file.srt> --out <output.mp4>` (or `--spec <file.json>` / `--prompt "Scene 1 | Scene 2"` / `--preview`).
+
+2. **Real Video / Veo Mode (`--mode real`)** — For photorealistic/live-action videos from **15s to 5min+**:
    - Plan chapters and 6–8s shots with `gv.py plan --duration <sec> --topic "<topic>"`
    - Write Character Consistency Bible + Veo prompts (`references/veo-realvideo-guide.md`)
    - Put generated Veo clips or real footage into `clips/clip_01.mp4 ...`
    - Stitch into one cohesive MP4 with transitions, original music, SFX, auto-ducked voiceover, and optional subtitles: `gv.py all <project>`
 
-2. **Animated Motion-Graphics Mode (`--mode animated`)** — For stylized code-rendered videos from **15s to 5min+**:
+3. **Animated Motion-Graphics Mode (`--mode animated`)** — For stylized 2D code-rendered videos from **15s to 5min+**:
    - Genres with dedicated prop libraries:
      - `funny` -> `vc_comedy` (cartoon faces, speech bubbles, bursts, punch shake, squash/stretch)
      - `robotic` -> `vc_robotics` (robots, circuits, HUD, radar, neural net, holo cards, glitch transition, scanlines)

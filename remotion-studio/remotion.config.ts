@@ -10,3 +10,5 @@ Config.setOverwriteOutput(true);
 Config.setChromiumOpenGlRenderer('angle');
 // Reuse already-installed local Google Chrome so zero browser download is needed
 Config.setBrowserExecutable('C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe');
+// Generous timeout for heavy 3D GLB + mocap scene initialization
+Config.setDelayRenderTimeoutInMilliseconds(90000);

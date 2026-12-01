@@ -3,21 +3,33 @@ import { useGLTF } from '@react-three/drei';
 import { continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import * as THREE from 'three';
 import { SkeletonUtils } from 'three-stdlib';
+import { MOCAP_PATHS, MocapClip } from './mocapLibrary';
 
 export type HumanoidPose = 'none' | 'idle' | 'laugh' | 'offer' | 'wave' | 'walk';
-export type FacialExpression = 'neutral' | 'smile' | 'laugh' | 'warm' | 'surprised';
+export type FacialExpression =
+  | 'neutral'
+  | 'smile'
+  | 'laugh'
+  | 'warm'
+  | 'talk'
+  | 'serious'
+  | 'surprised';
 
 export interface GLBCharacter3DProps {
-  /** Path inside public/, e.g. 'models/avaturn.glb', 'models/brunette.glb', 'models/Michelle.glb' */
+  /** Path inside public/, e.g. 'models/avaturn.glb', 'models/brunette.glb', 'models/avatarsdk.glb' */
   modelPath: string;
-  /** Name or index of the skeletal animation clip inside the GLB (ignored if GLB has no clips) */
+  /** Real motion-capture GLB clip name from public/animations/ (gives true realistic human motion!) */
+  mocap?: MocapClip;
+  /** Name or index of embedded skeletal animation clip inside the model GLB (used when mocap is omitted) */
   animation?: string | number;
-  /** Procedural Mixamo/Humanoid pose & motion when GLB has no embedded animation clip */
+  /** Procedural fallback pose when neither mocap nor embedded animation clip exists */
   pose?: HumanoidPose;
-  /** Facial blendshape expression (works on Avaturn, MakeHuman/MPFB, Ready Player Me, ARKit GLBs) */
+  /** Facial blendshape expression (works on Avaturn, AvatarSDK, Brunette/RPM, MakeHuman/MPFB ARKit GLBs) */
   expression?: FacialExpression;
   /** Realistic deterministic eye blinking via ARKit eyeBlinkLeft/eyeBlinkRight morphs */
   autoBlink?: boolean;
+  /** Lock horizontal root motion (recommended true for walk/jog so Remotion controls world position) */
+  lockRootXZ?: boolean;
   /** Playback speed multiplier */
   speed?: number;
   /** Optional time offset in seconds */
@@ -27,7 +39,9 @@ export interface GLBCharacter3DProps {
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number | [number, number, number];
-  /** Optional raw morph target overrides, e.g. { Surprised: 0.9 } */
+  /** Optional clean solid fabric color to replace branded shirt texture (e.g. outfit_top) */
+  shirtColor?: string;
+  /** Optional raw morph target overrides */
   morphs?: Record<string, number>;
 }
 
@@ -39,18 +53,200 @@ const findBone = (root: THREE.Object3D, baseName: string): THREE.Object3D | unde
   );
 };
 
-const GLBInner: React.FC<GLBCharacter3DProps & { onReady: () => void }> = ({
+/**
+ * Retargets an external mocap AnimationClip onto any humanoid GLB skeleton:
+ *  - Remaps Mixamo/bare bone names cleanly
+ *  - Drops scale tracks to prevent mesh distortion
+ *  - Preserves realistic hip height ratio & optional root-motion XZ lock so feet stay planted on y=0
+ */
+const retargetClipToScene = (
+  sourceClip: THREE.AnimationClip,
+  targetRoot: THREE.Object3D,
+  lockRootXZ: boolean
+): THREE.AnimationClip => {
+  const existingNames = new Set<string>();
+  let bonePrefix = '';
+  targetRoot.traverse((obj) => {
+    if (obj.name) {
+      existingNames.add(obj.name);
+      if (!bonePrefix && obj.name.startsWith('mixamorig:')) {
+        bonePrefix = 'mixamorig:';
+      } else if (!bonePrefix && obj.name.startsWith('mixamorig') && obj.name !== 'mixamorig') {
+        bonePrefix = 'mixamorig';
+      }
+    }
+  });
+
+  const targetHips = findBone(targetRoot, 'Hips');
+  const targetHipsPos = targetHips ? targetHips.position.clone() : new THREE.Vector3(0, 1.0, 0);
+
+  const mappedTracks: THREE.KeyframeTrack[] = [];
+
+  for (const track of sourceClip.tracks) {
+    const dotIdx = track.name.lastIndexOf('.');
+    if (dotIdx === -1) continue;
+    const rawBone = track.name.slice(0, dotIdx);
+    const prop = track.name.slice(dotIdx + 1);
+
+    // Never apply scale tracks from external mocap
+    if (prop === 'scale') continue;
+
+    // Strip any prefix on source bone to find clean canonical name
+    const cleanBone = rawBone.replace(/^mixamorig:?/, '');
+
+    let targetBoneName = cleanBone;
+    if (!existingNames.has(targetBoneName)) {
+      if (bonePrefix && existingNames.has(`${bonePrefix}${cleanBone}`)) {
+        targetBoneName = `${bonePrefix}${cleanBone}`;
+      } else if (existingNames.has(rawBone)) {
+        targetBoneName = rawBone;
+      } else {
+        continue;
+      }
+    }
+
+    // Only keep position track on Hips (root), skip translations on child limbs to preserve avatar proportions
+    if (prop === 'position') {
+      if (cleanBone !== 'Hips') continue;
+      const cloned = track.clone();
+      const vals = cloned.values;
+      if (vals.length >= 3) {
+        const x0 = vals[0];
+        const y0 = vals[1];
+        const z0 = vals[2];
+        const yScale = y0 > 0.2 ? targetHipsPos.y / y0 : 1.0;
+        for (let i = 0; i < vals.length; i += 3) {
+          if (lockRootXZ) {
+            vals[i] = targetHipsPos.x;
+            vals[i + 2] = targetHipsPos.z;
+          } else {
+            vals[i] = targetHipsPos.x + (vals[i] - x0) * yScale;
+            vals[i + 2] = targetHipsPos.z + (vals[i + 2] - z0) * yScale;
+          }
+          vals[i + 1] = vals[i + 1] * yScale;
+        }
+      }
+      cloned.name = `${targetBoneName}.position`;
+      mappedTracks.push(cloned);
+      continue;
+    }
+
+    if (prop === 'quaternion') {
+      const cloned = track.clone();
+      cloned.name = `${targetBoneName}.quaternion`;
+      mappedTracks.push(cloned);
+    }
+  }
+
+  return new THREE.AnimationClip(sourceClip.name + '_retargeted', sourceClip.duration, mappedTracks);
+};
+
+const applyARKitExpressions = (
+  clonedScene: THREE.Object3D,
+  expression: FacialExpression,
+  autoBlink: boolean,
+  t: number,
+  morphs?: Record<string, number>
+) => {
+  const targetMorphs: Record<string, number> = {};
+
+  if (expression === 'smile' || expression === 'warm') {
+    const s = expression === 'warm' ? 0.78 : 0.62;
+    targetMorphs.mouthSmile = s;
+    targetMorphs.mouthSmileLeft = s;
+    targetMorphs.mouthSmileRight = s;
+    targetMorphs.cheekSquintLeft = s * 0.52;
+    targetMorphs.cheekSquintRight = s * 0.52;
+    targetMorphs.browInnerUp = expression === 'warm' ? 0.24 : 0.08;
+  } else if (expression === 'laugh') {
+    const pulse = 0.5 + 0.5 * Math.sin(t * 8.5);
+    targetMorphs.mouthSmile = 0.92;
+    targetMorphs.mouthSmileLeft = 0.92;
+    targetMorphs.mouthSmileRight = 0.92;
+    targetMorphs.cheekSquintLeft = 0.72;
+    targetMorphs.cheekSquintRight = 0.72;
+    targetMorphs.jawOpen = 0.28 + pulse * 0.22;
+    targetMorphs.mouthOpen = 0.34 + pulse * 0.24;
+    targetMorphs.browOuterUpLeft = 0.28;
+    targetMorphs.browOuterUpRight = 0.28;
+  } else if (expression === 'talk') {
+    // Natural multi-frequency organic speech lip-sync cadence + warm presenter smile
+    const syll =
+      0.5 +
+      0.28 * Math.sin(t * 11.5) +
+      0.16 * Math.sin(t * 18.2 + 0.8) +
+      0.12 * Math.cos(t * 6.4);
+    const pauseGate = Math.sin(t * 1.45) > -0.68 ? 1 : 0.12;
+    const mouth = Math.max(0, Math.min(0.65, syll * 0.55 * pauseGate));
+    targetMorphs.jawOpen = mouth * 0.75;
+    targetMorphs.mouthOpen = mouth * 0.85;
+    targetMorphs.viseme_aa = mouth * 0.65;
+    targetMorphs.viseme_O = Math.max(0, Math.sin(t * 7.8)) * 0.35 * pauseGate;
+    targetMorphs.viseme_E = Math.max(0, Math.cos(t * 9.3)) * 0.32 * pauseGate;
+    targetMorphs.mouthSmile = 0.32 + Math.sin(t * 1.1) * 0.08;
+    targetMorphs.mouthSmileLeft = 0.32;
+    targetMorphs.mouthSmileRight = 0.32;
+    targetMorphs.browInnerUp = Math.max(0, Math.sin(t * 2.1)) * 0.24;
+  } else if (expression === 'serious') {
+    targetMorphs.browDownLeft = 0.28;
+    targetMorphs.browDownRight = 0.28;
+    targetMorphs.mouthSmile = 0.08;
+  } else if (expression === 'surprised') {
+    targetMorphs.jawOpen = 0.45;
+    targetMorphs.mouthOpen = 0.5;
+    targetMorphs.browInnerUp = 0.7;
+    targetMorphs.browOuterUpLeft = 0.6;
+    targetMorphs.browOuterUpRight = 0.6;
+  }
+
+  if (autoBlink) {
+    const blinkCycle = (t + 0.7) % 3.4;
+    const blink = blinkCycle > 3.24 ? Math.sin(((blinkCycle - 3.24) / 0.16) * Math.PI) : 0;
+    targetMorphs.eyeBlinkLeft = blink;
+    targetMorphs.eyeBlinkRight = blink;
+    targetMorphs.eyesClosed = blink * 0.85;
+  }
+
+  if (morphs) {
+    Object.assign(targetMorphs, morphs);
+  }
+
+  clonedScene.traverse((obj) => {
+    const mesh = obj as THREE.Mesh;
+    if (mesh.morphTargetDictionary && mesh.morphTargetInfluences) {
+      for (let i = 0; i < mesh.morphTargetInfluences.length; i++) {
+        mesh.morphTargetInfluences[i] = 0;
+      }
+      for (const [key, val] of Object.entries(targetMorphs)) {
+        const idx = mesh.morphTargetDictionary[key];
+        if (idx !== undefined) {
+          mesh.morphTargetInfluences[idx] = val;
+        }
+      }
+    }
+  });
+};
+
+/**
+ * Core renderer receiving an optional pre-loaded external mocap AnimationClip
+ */
+const GLBCore: React.FC<
+  GLBCharacter3DProps & { externalClip?: THREE.AnimationClip; onReady: () => void }
+> = ({
   modelPath,
+  externalClip,
   animation = 0,
   pose = 'idle',
   expression = 'neutral',
   autoBlink = true,
+  lockRootXZ = true,
   speed = 1.0,
   timeOffset = 0,
   phase = 0,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
+  shirtColor,
   morphs,
   onReady,
 }) => {
@@ -69,6 +265,16 @@ const GLBInner: React.FC<GLBCharacter3DProps & { onReady: () => void }> = ({
         mesh.castShadow = true;
         mesh.receiveShadow = true;
         mesh.frustumCulled = false;
+        // Replace English-branded AvatarSDK shirt texture with clean solid fabric keeping real 3D folds
+        if (mesh.name === 'outfit_top' && mesh.material) {
+          const mat = (mesh.material as THREE.MeshStandardMaterial).clone();
+          mat.map = null;
+          mat.color = new THREE.Color(shirtColor ?? '#155e75');
+          mat.roughness = 0.78;
+          mat.metalness = 0.05;
+          mat.needsUpdate = true;
+          mesh.material = mat;
+        }
       }
       if (obj.name) {
         quats.set(obj.name, obj.quaternion.clone());
@@ -80,12 +286,15 @@ const GLBInner: React.FC<GLBCharacter3DProps & { onReady: () => void }> = ({
     const tPose = leftArm ? Math.abs(leftArm.quaternion.x) < 0.18 : false;
 
     return { clonedScene: clone, restQuats: quats, restPositions: poss, isTPose: tPose };
-  }, [gltf.scene]);
+  }, [gltf.scene, shirtColor]);
 
-  const { mixer, clip } = useMemo(() => {
+  const { mixer, activeClip } = useMemo(() => {
     const m = new THREE.AnimationMixer(clonedScene);
     let chosen: THREE.AnimationClip | undefined;
-    if (gltf.animations && gltf.animations.length > 0) {
+
+    if (externalClip) {
+      chosen = retargetClipToScene(externalClip, clonedScene, lockRootXZ);
+    } else if (gltf.animations && gltf.animations.length > 0) {
       if (typeof animation === 'string') {
         chosen =
           gltf.animations.find((a) => a.name.toLowerCase() === animation.toLowerCase()) ??
@@ -93,22 +302,24 @@ const GLBInner: React.FC<GLBCharacter3DProps & { onReady: () => void }> = ({
       } else {
         chosen = gltf.animations[animation % gltf.animations.length];
       }
-      if (chosen) {
-        m.clipAction(chosen).play();
-      }
     }
-    return { mixer: m, clip: chosen };
-  }, [clonedScene, gltf.animations, animation]);
 
-  // Deterministically apply skeletal animation OR procedural humanoid bone animation + ARKit facial morphs
+    if (chosen && chosen.tracks.length > 0) {
+      m.clipAction(chosen).play();
+    }
+    return { mixer: m, activeClip: chosen };
+  }, [clonedScene, externalClip, gltf.animations, animation, lockRootXZ]);
+
+  // Deterministic frame-perfect Remotion evaluation
   useEffect(() => {
     const t = (frame / fps) * speed + timeOffset + phase;
 
-    if (clip) {
-      const clipTime = ((frame / fps) * speed + timeOffset) % Math.max(0.01, clip.duration);
-      mixer.setTime(clipTime < 0 ? clipTime + clip.duration : clipTime);
+    if (activeClip && activeClip.tracks.length > 0) {
+      const dur = Math.max(0.05, activeClip.duration);
+      const clipTime = (((frame / fps) * speed + timeOffset + phase) % dur + dur) % dur;
+      mixer.setTime(clipTime);
     } else if (pose !== 'none') {
-      // Helper to apply local Euler delta on top of bone's rest quaternion
+      // Procedural humanoid fallback when no mocap clip & no embedded clip is supplied
       const applyBone = (baseName: string, rx: number, ry: number, rz: number) => {
         const b = findBone(clonedScene, baseName);
         if (!b) return;
@@ -118,7 +329,6 @@ const GLBInner: React.FC<GLBCharacter3DProps & { onReady: () => void }> = ({
         b.quaternion.copy(rest).multiply(delta);
       };
 
-      // Reset hips position + add subtle life bounce
       const hips = findBone(clonedScene, 'Hips');
       if (hips && restPositions.has(hips.name)) {
         const hp = restPositions.get(hips.name)!;
@@ -131,65 +341,19 @@ const GLBInner: React.FC<GLBCharacter3DProps & { onReady: () => void }> = ({
         hips.position.set(hp.x, hp.y + bounce, hp.z);
       }
 
-      // Amount needed to lower arms naturally from T-pose (~1.32 rad) vs A-pose (~0.44 rad)
       const armRelaxX = isTPose ? 1.32 : 0.44;
       const breathe = Math.sin(t * 2.2);
 
-      // Spine & Head natural motion
-      if (pose === 'laugh') {
-        const laughPulse = Math.sin(t * 8.5);
-        applyBone('Spine', -0.05 + laughPulse * 0.05, Math.sin(t * 2.2) * 0.05, 0);
-        applyBone('Spine1', -0.04 + laughPulse * 0.04, 0, 0);
-        applyBone('Neck', -0.05 + laughPulse * 0.04, 0, 0);
-        applyBone('Head', -0.08 + laughPulse * 0.07, Math.sin(t * 3.0) * 0.12, Math.cos(t * 2.5) * 0.06);
-        // Natural laughing arm posture without stiff sticking-out elbows
-        applyBone('LeftArm', armRelaxX - 0.12 + laughPulse * 0.06, 0, 0.18);
-        applyBone('LeftForeArm', 0, 0.25, 0.72 + laughPulse * 0.1);
-        applyBone('RightArm', armRelaxX - 0.12 - laughPulse * 0.06, 0, -0.18);
-        applyBone('RightForeArm', 0, -0.25, -0.22 - laughPulse * 0.08);
-        applyBone('LeftUpLeg', 0, 0, 0);
-        applyBone('RightUpLeg', 0, 0, 0);
-        applyBone('LeftLeg', 0, 0, 0);
-        applyBone('RightLeg', 0, 0, 0);
-      } else if (pose === 'offer') {
-        // Warm friendly leaning posture gently offering the fuchka plate toward the robot
+      if (pose === 'offer') {
         const gentle = Math.sin(t * 2.4);
         applyBone('Spine', 0.06 + breathe * 0.015, 0, 0);
         applyBone('Spine1', 0.03, 0, 0);
         applyBone('Head', -0.04 + gentle * 0.04, 0.08 + Math.sin(t * 1.4) * 0.07, Math.sin(t * 1.2) * 0.04);
-        // Left arm relaxed cleanly at side, right arm gently extended toward the plate
         applyBone('LeftArm', armRelaxX + breathe * 0.02, 0, 0.08);
         applyBone('LeftForeArm', 0, 0, 0.28);
         applyBone('RightArm', armRelaxX - 0.56 + gentle * 0.04, 0.22, -0.14);
         applyBone('RightForeArm', 0.22, -0.18, -0.15);
-        applyBone('LeftUpLeg', 0, 0, 0);
-        applyBone('RightUpLeg', 0, 0, 0);
-        applyBone('LeftLeg', 0, 0, 0);
-        applyBone('RightLeg', 0, 0, 0);
-      } else if (pose === 'wave') {
-        applyBone('Spine', breathe * 0.02, Math.sin(t * 1.5) * 0.04, 0);
-        applyBone('Head', Math.sin(t * 1.8) * 0.05, Math.sin(t * 1.2) * 0.1, 0.04);
-        applyBone('LeftArm', armRelaxX + breathe * 0.02, 0, 0.08);
-        applyBone('LeftForeArm', 0, 0, 0.24);
-        // Friendly subtle gesture without extending outside 9:16 portrait frame
-        applyBone('RightArm', armRelaxX - 0.45, 0.25, -0.12);
-        applyBone('RightForeArm', 0.35 + Math.sin(t * 5.0) * 0.18, -0.35, -0.15);
-        applyBone('LeftUpLeg', 0, 0, 0);
-        applyBone('RightUpLeg', 0, 0, 0);
-      } else if (pose === 'walk') {
-        const stride = Math.sin(t * 6.5);
-        applyBone('Spine', 0.04, -stride * 0.08, 0);
-        applyBone('Head', -0.03, stride * 0.04, 0);
-        applyBone('LeftArm', armRelaxX, 0, stride * 0.35);
-        applyBone('LeftForeArm', 0, 0, 0.35);
-        applyBone('RightArm', armRelaxX, 0, -stride * 0.35);
-        applyBone('RightForeArm', 0, 0, -0.35);
-        applyBone('LeftUpLeg', stride * 0.38, 0, 0);
-        applyBone('LeftLeg', Math.max(0, -stride) * 0.45, 0, 0);
-        applyBone('RightUpLeg', -stride * 0.38, 0, 0);
-        applyBone('RightLeg', Math.max(0, stride) * 0.45, 0, 0);
       } else {
-        // Natural relaxed idle pose (breathing, subtle sway, relaxed arms)
         applyBone('Spine', breathe * 0.018, Math.sin(t * 0.9) * 0.04, 0);
         applyBone('Spine1', breathe * 0.014, 0, 0);
         applyBone('Head', Math.sin(t * 1.3) * 0.04, Math.sin(t * 0.85) * 0.12, Math.cos(t * 0.95) * 0.04);
@@ -197,71 +361,11 @@ const GLBInner: React.FC<GLBCharacter3DProps & { onReady: () => void }> = ({
         applyBone('LeftForeArm', 0, 0, 0.24);
         applyBone('RightArm', armRelaxX + breathe * 0.02, 0, -0.08);
         applyBone('RightForeArm', 0, 0, -0.24);
-        applyBone('LeftUpLeg', 0, 0, 0);
-        applyBone('RightUpLeg', 0, 0, 0);
-        applyBone('LeftLeg', 0, 0, 0);
-        applyBone('RightLeg', 0, 0, 0);
       }
     }
 
-    // Build combined ARKit/Oculus facial morph targets
-    const targetMorphs: Record<string, number> = {};
-
-    if (expression === 'smile' || expression === 'warm') {
-      const s = expression === 'warm' ? 0.78 : 0.65;
-      targetMorphs.mouthSmile = s;
-      targetMorphs.mouthSmileLeft = s;
-      targetMorphs.mouthSmileRight = s;
-      targetMorphs.cheekSquintLeft = s * 0.55;
-      targetMorphs.cheekSquintRight = s * 0.55;
-      targetMorphs.browInnerUp = expression === 'warm' ? 0.25 : 0.1;
-    } else if (expression === 'laugh') {
-      const pulse = 0.5 + 0.5 * Math.sin(t * 8.5);
-      targetMorphs.mouthSmile = 0.92;
-      targetMorphs.mouthSmileLeft = 0.92;
-      targetMorphs.mouthSmileRight = 0.92;
-      targetMorphs.cheekSquintLeft = 0.72;
-      targetMorphs.cheekSquintRight = 0.72;
-      targetMorphs.jawOpen = 0.28 + pulse * 0.22;
-      targetMorphs.mouthOpen = 0.35 + pulse * 0.25;
-      targetMorphs.browOuterUpLeft = 0.3;
-      targetMorphs.browOuterUpRight = 0.3;
-    } else if (expression === 'surprised') {
-      targetMorphs.jawOpen = 0.45;
-      targetMorphs.mouthOpen = 0.5;
-      targetMorphs.browInnerUp = 0.7;
-      targetMorphs.browOuterUpLeft = 0.6;
-      targetMorphs.browOuterUpRight = 0.6;
-    }
-
-    if (autoBlink) {
-      const blinkCycle = (t + 0.7) % 3.4;
-      const blink =
-        blinkCycle > 3.24 ? Math.sin(((blinkCycle - 3.24) / 0.16) * Math.PI) : 0;
-      targetMorphs.eyeBlinkLeft = blink;
-      targetMorphs.eyeBlinkRight = blink;
-      targetMorphs.eyesClosed = blink * 0.85;
-    }
-
-    if (morphs) {
-      Object.assign(targetMorphs, morphs);
-    }
-
-    clonedScene.traverse((obj) => {
-      const mesh = obj as THREE.Mesh;
-      if (mesh.morphTargetDictionary && mesh.morphTargetInfluences) {
-        // Reset previous frame morphs first so animations stay deterministic
-        for (let i = 0; i < mesh.morphTargetInfluences.length; i++) {
-          mesh.morphTargetInfluences[i] = 0;
-        }
-        for (const [key, val] of Object.entries(targetMorphs)) {
-          const idx = mesh.morphTargetDictionary[key];
-          if (idx !== undefined) {
-            mesh.morphTargetInfluences[idx] = val;
-          }
-        }
-      }
-    });
+    // Apply ARKit/Oculus facial expressions, lip-sync cadence & realistic eye blinking
+    applyARKitExpressions(clonedScene, expression, autoBlink, t, morphs);
 
     clonedScene.updateMatrixWorld(true);
     onReady();
@@ -272,7 +376,7 @@ const GLBInner: React.FC<GLBCharacter3DProps & { onReady: () => void }> = ({
     timeOffset,
     phase,
     mixer,
-    clip,
+    activeClip,
     pose,
     expression,
     autoBlink,
@@ -293,28 +397,53 @@ const GLBInner: React.FC<GLBCharacter3DProps & { onReady: () => void }> = ({
   );
 };
 
+/** Loads external mocap GLB animation clip cleanly inside React Suspense */
+const GLBWithMocap: React.FC<
+  GLBCharacter3DProps & { mocap: MocapClip; onReady: () => void }
+> = (props) => {
+  const animGltf = useGLTF(staticFile(MOCAP_PATHS[props.mocap]));
+  const externalClip = animGltf.animations && animGltf.animations.length > 0 ? animGltf.animations[0] : undefined;
+  return <GLBCore {...props} externalClip={externalClip} />;
+};
+
 /**
- * Deterministic Remotion-synced Real 3D Rigged GLB/GLTF Character Loader.
+ * Deterministic Remotion-synced Real 3D Rigged GLB/GLTF Character Loader with REAL Mocap Engine.
  * Supports:
- *  - Embedded GLB skeletal animations (Mixamo / Three.js / Blender)
- *  - Procedural humanoid skeleton posing & walking/laughing/waving/offering (Avaturn / MPFB / RPM)
- *  - ARKit & Oculus facial morph targets (smiling, laughing, blinking, eyebrows)
- * Uses Remotion delayRender/continueRender so frames NEVER render before the 3D model is ready.
+ *  - 12 real motion-capture GLB animations (idle, walk, talk_explain, talk_discuss, express_laugh, express_happy, wave, dance, jog...)
+ *  - Embedded GLB skeletal animations (Michelle, Soldier, Xbot, RobotExpressive)
+ *  - ARKit & Oculus facial morph targets (smiling, laughing, talking lip-sync cadence, blinking, eyebrows)
+ * Uses Remotion delayRender/continueRender so frames NEVER render before 3D models & mocap clips are ready.
  */
 export const GLBCharacter3D: React.FC<GLBCharacter3DProps> = (props) => {
-  const [handle] = useState(() => delayRender(`Loading 3D GLB: ${props.modelPath}`));
-  const [released, setReleased] = useState(false);
+  const readyRef = React.useRef(false);
+  const [handle] = useState(() =>
+    delayRender(`Loading 3D GLB: ${props.modelPath}${props.mocap ? ` + mocap:${props.mocap}` : ''}`)
+  );
 
-  const handleReady = () => {
-    if (!released) {
-      setReleased(true);
+  const handleReady = React.useCallback(() => {
+    if (!readyRef.current) {
+      readyRef.current = true;
       continueRender(handle);
     }
-  };
+  }, [handle]);
+
+  // Always release delayRender handle if component unmounts before finishing
+  useEffect(() => {
+    return () => {
+      if (!readyRef.current) {
+        readyRef.current = true;
+        continueRender(handle);
+      }
+    };
+  }, [handle]);
 
   return (
     <React.Suspense fallback={null}>
-      <GLBInner {...props} onReady={handleReady} />
+      {props.mocap ? (
+        <GLBWithMocap {...props} mocap={props.mocap} onReady={handleReady} />
+      ) : (
+        <GLBCore {...props} onReady={handleReady} />
+      )}
     </React.Suspense>
   );
 };

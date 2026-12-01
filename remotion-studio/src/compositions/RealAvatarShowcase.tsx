@@ -24,10 +24,8 @@ const CameraRig: React.FC<{ pos: [number, number, number]; target: [number, numb
 };
 
 /**
- * Real 3D Rigged Human & Expressive Robot Showcase (10s, 1080x1920, 30fps).
- * Demonstrates loading true textured photorealistic GLB/GLTF 3D human characters
- * (Avaturn / MakeHuman-MPFB / Mixamo / Blender) with frame-perfect Remotion animation,
- * ARKit facial expressions (smile & blink), and bright 3-point cinema studio lighting.
+ * Real 3D Rigged Human (Male & Female) + Expressive Robot Studio Showcase (10s, 1080x1920, 30fps).
+ * Driven by REAL motion-capture .glb animations + ARKit facial expressions!
  */
 export const RealAvatarShowcase: React.FC = () => {
   const frame = useCurrentFrame();
@@ -46,7 +44,6 @@ export const RealAvatarShowcase: React.FC = () => {
       <ThreeCanvas width={width} height={height} shadows camera={{ position: [camX, 1.85, camZ], fov: 40 }}>
         <CameraRig pos={[camX, 1.85, camZ]} target={[0, 1.22, 0]} />
 
-        {/* Bright 3-Point Cinema Studio Lighting so 3D human faces & skin glow naturally */}
         <ambientLight intensity={0.85} color="#eef6ff" />
         <hemisphereLight args={['#dff0ff', '#28364e', 1.15]} />
         <directionalLight
@@ -56,11 +53,9 @@ export const RealAvatarShowcase: React.FC = () => {
           color="#fff6e6"
           shadow-mapSize={[1024, 1024]}
         />
-        {/* Teal & Gold Studio Rim Lights */}
         <directionalLight position={[-5.0, 3.8, -3.0]} intensity={1.8} color="#22d3ee" />
         <directionalLight position={[4.5, 2.8, -3.5]} intensity={1.4} color="#fbbf24" />
 
-        {/* Glowing Studio Podium Stage */}
         <mesh receiveShadow position={[0, -0.06, 0]}>
           <cylinderGeometry args={[2.25, 2.45, 0.12, 48]} />
           <meshStandardMaterial color="#1e293b" metalness={0.45} roughness={0.32} />
@@ -70,33 +65,34 @@ export const RealAvatarShowcase: React.FC = () => {
           <meshBasicMaterial color="#38bdf8" />
         </mesh>
 
-        {/* Photorealistic 3D Human Character (Avaturn GLB) smiling & greeting */}
+        {/* Photorealistic Male 3D Human (AvatarSDK GLB) with REAL mocap talk_explain */}
         <GLBCharacter3D
-          modelPath="models/avaturn.glb"
-          pose="idle"
-          expression="warm"
-          position={[-0.88, 0, 0.15]}
+          modelPath="models/avatarsdk.glb"
+          mocap="talk_explain"
+          expression="talk"
+          shirtColor="#0e7490"
+          position={[-1.06, 0, 0.15]}
           rotation={[0, 0.24, 0]}
           scale={1.06}
         />
 
-        {/* Realistic 3D Human Character (Brunette GLB) smiling & blinking in center */}
+        {/* Photorealistic Female 3D Human (Avaturn GLB) with REAL mocap talk_passionate */}
         <GLBCharacter3D
-          modelPath="models/brunette.glb"
-          pose="idle"
-          expression="smile"
-          position={[0.02, 0, -0.15]}
-          rotation={[0, 0.04, 0]}
-          scale={1.08}
-          phase={1.1}
+          modelPath="models/avaturn.glb"
+          mocap="talk_passionate"
+          expression="warm"
+          position={[0.08, 0, -0.15]}
+          rotation={[0, 0.02, 0]}
+          scale={1.06}
+          phase={0.6}
         />
 
-        {/* Real Rigged Expressive 3D Robot (RobotExpressive.glb) waving alongside */}
+        {/* Rigged Expressive 3D Robot waving alongside */}
         <GLBCharacter3D
           modelPath="models/RobotExpressive.glb"
           animation="Wave"
           speed={1.0}
-          position={[1.05, 0, 0.12]}
+          position={[1.12, 0, 0.12]}
           rotation={[0, -0.35, 0]}
           scale={0.35}
         />
@@ -106,7 +102,7 @@ export const RealAvatarShowcase: React.FC = () => {
 
       <BanglaTitlePlate text="রিয়েল ৩ডি ক্যারেক্টার স্টুডিও" gradient={['#0ea5e9', '#1d4ed8']} />
       <BanglaPillBadge
-        text="রিমোশন + থ্রি.জেএস সিনেমা কোয়ালিটি"
+        text="রিয়েল মোক্যাপ মুভমেন্ট + থ্রি.জেএস"
         top={1520}
         startFrame={15}
         bg="linear-gradient(135deg, #0e845e, #065f46)"

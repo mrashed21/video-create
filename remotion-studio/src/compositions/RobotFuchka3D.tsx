@@ -62,7 +62,7 @@ const Scene1SpicyDhaka3D: React.FC = () => {
         <DhakaStreet3D mode="day" />
         <FuchkaCart3D position={[1.15, 0, -1.85]} rotation={[0, -0.32, 0]} />
 
-        {/* Real 3D Rigged Textured Human Crowd laughing on Dhaka street! */}
+        {/* Real 3D Rigged Textured Human Crowd driven by REAL Mocap animations! */}
         <GLBCharacter3D
           modelPath="models/Michelle.glb"
           animation={0}
@@ -74,7 +74,7 @@ const Scene1SpicyDhaka3D: React.FC = () => {
 
         <GLBCharacter3D
           modelPath="models/brunette.glb"
-          pose={isSpicy ? 'laugh' : 'idle'}
+          mocap={isSpicy ? 'express_laugh' : 'idle'}
           expression={isSpicy ? 'laugh' : 'smile'}
           position={[-0.78, 0, -1.15]}
           rotation={[0, 0.28, 0]}
@@ -84,7 +84,7 @@ const Scene1SpicyDhaka3D: React.FC = () => {
 
         <GLBCharacter3D
           modelPath="models/avaturn.glb"
-          pose={isSpicy ? 'laugh' : 'idle'}
+          mocap={isSpicy ? 'express_happy' : 'idle_relaxed'}
           expression={isSpicy ? 'laugh' : 'smile'}
           position={[1.32, 0, -0.22]}
           rotation={[0, -0.45, 0]}
@@ -109,7 +109,6 @@ const Scene1SpicyDhaka3D: React.FC = () => {
       {/* Crisp Bangla 2D Cinema Overlays */}
       <BanglaTitlePlate text="ঢাকার ঝাল ফুচকা!" gradient={['#ef4444', '#b91c1c']} />
 
-      {/* Comic Starburst Reaction ("উফ! কী ঝাল!") */}
       {burstPop > 0.02 && (
         <div
           style={{
@@ -140,7 +139,6 @@ const Scene1SpicyDhaka3D: React.FC = () => {
         </div>
       )}
 
-      {/* Positioned cleanly above human heads with zero face overlap */}
       <BanglaSpeechBubble text="হা হা হা!" x={215} y={620} startFrame={Math.round(3.8 * fps)} tail="left" />
       <BanglaSpeechBubble
         text="রোবটেরও ঝাল লাগে!"
@@ -183,7 +181,6 @@ const Scene2WarmSunset3D: React.FC = () => {
 
         <DhakaStreet3D mode="sunset" />
 
-        {/* Cute 3D Robot transforms from sad to beaming happy smile with glowing heart! */}
         <CuteRobot3D
           position={[-0.78, 0, 0.25]}
           rotation={[0, 0.28, 0]}
@@ -191,17 +188,16 @@ const Scene2WarmSunset3D: React.FC = () => {
           mood={isSmiling ? 'smile_love' : 'sad'}
         />
 
-        {/* Real Photorealistic Rigged 3D Human Character (Avaturn GLB) walking up & warmly sharing fuchka! */}
+        {/* Real Male 3D Human Character (AvatarSDK GLB) walking in with REAL mocap walk & smiling warmly! */}
         <GLBCharacter3D
-          modelPath="models/avaturn.glb"
-          pose={walkProgress < 0.96 ? 'walk' : 'offer'}
+          modelPath="models/avatarsdk.glb"
+          mocap={walkProgress < 0.96 ? 'walk' : 'express_happy'}
           expression="warm"
           position={[boyX, 0, 0.2]}
           rotation={[0, -0.45, 0]}
-          scale={0.92}
+          scale={0.94}
         />
 
-        {/* Shared 3D Plate of Sweet Fuchka */}
         <FuchkaPlate3D
           position={[plateX, 0.86 + Math.sin(t * 2.5) * 0.03, 0.68]}
           scale={1.0}
@@ -209,7 +205,6 @@ const Scene2WarmSunset3D: React.FC = () => {
         />
       </ThreeCanvas>
 
-      {/* Heartwarming Bangla Overlays */}
       <BanglaTitlePlate text="একটু ভালোবাসা, অনেক হাসি" gradient={['#ea580c', '#9f1239']} />
 
       <BanglaSpeechBubble

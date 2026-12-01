@@ -1,0 +1,46 @@
+{
+  "title": "সংবিধান অনুচ্ছেদ ১১ — গণতন্ত্র (অটো ৩ডি)",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transitionFrames": 12,
+  "showSubtitles": false,
+  "scenes": [
+    {
+      "durationSec": 10,
+      "title": "অনুচ্ছেদ ১১",
+      "description": "The Constitution book open to Part II, Article 11 glowing",
+      "badge": "গণতন্ত্রের মূলনীতি"
+    },
+    {
+      "durationSec": 10,
+      "title": "মৌলিক অধিকার",
+      "description": "People standing in a voting queue, ballot box",
+      "badge": "সবার জন্য সমান অধিকার"
+    },
+    {
+      "durationSec": 10,
+      "title": "মানুষের মর্যাদা",
+      "description": "Diverse people standing together with equal dignity and justice balance scale",
+      "badge": "সবাই সমান"
+    },
+    {
+      "durationSec": 10,
+      "title": "নির্বাচিত প্রতিনিধি",
+      "description": "Elected representatives working at an administration policy table",
+      "badge": "গ্রাম থেকে শহর"
+    },
+    {
+      "durationSec": 10,
+      "title": "জনগণের অংশগ্রহণ",
+      "description": "A citizen walking up and casting a vote with a ballot paper",
+      "badge": "তোমার একটা ভোট"
+    },
+    {
+      "durationSec": 10,
+      "title": "পরের পর্ব: অনুচ্ছেদ ১২",
+      "description": "The Constitution book with pillars in grand hall",
+      "badge": "ধর্মনিরপেক্ষতা"
+    }
+  ]
+}
