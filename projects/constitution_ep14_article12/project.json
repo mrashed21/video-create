@@ -1,0 +1,28 @@
+{
+  "name": "constitution_ep14_article12",
+  "genre": "educational",
+  "mode": "animated",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 60,
+  "lang": "bn",
+  "srt": "input.srt",
+  "scenes": "scenes.py",
+  "quality": "best",
+  "transition": "dissolve_zoom",
+  "end": "white",
+  "post": {
+    "vignette": 0.075,
+    "grain": 1.4,
+    "scanlines": false
+  },
+  "music": {
+    "enabled": true,
+    "preset": "bright",
+    "level_db": -30,
+    "seed": 14
+  },
+  "voice": null,
+  "sfx": [],
+  "out": "c:/Users/mrashed21/Downloads/files/constitution_ep14_article12_visuals_9x16.mp4"
+}
