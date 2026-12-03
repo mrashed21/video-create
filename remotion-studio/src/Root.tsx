@@ -3,6 +3,8 @@ import { Composition } from 'remotion';
 import './styles.css';
 import { RobotFuchka3D } from './compositions/RobotFuchka3D';
 import { RealAvatarShowcase } from './compositions/RealAvatarShowcase';
+import { DaduNatiClip, DaduNatiSaatjon60s } from './compositions/DaduNatiSaatjon3D';
+import { DaduNati2D60s, DaduNati2DClip } from './compositions/DaduNatiCartoon2D';
 import { DEFAULT_AUTO_DEMO_SPEC, UniversalAuto3D } from './compositions/UniversalAuto3D';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
@@ -51,6 +53,46 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      <Composition
+        id="DaduNatiSaatjon60s"
+        component={DaduNatiSaatjon60s}
+        durationInFrames={1800}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      {[1, 2, 3, 4, 5, 6].map((clipNum) => (
+        <Composition
+          key={clipNum}
+          id={`DaduNatiClip${clipNum}`}
+          component={DaduNatiClip as unknown as React.FC<Record<string, unknown>>}
+          durationInFrames={300}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ clipNum }}
+        />
+      ))}
+      <Composition
+        id="DaduNati2D60s"
+        component={DaduNati2D60s}
+        durationInFrames={1800}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      {[1, 2, 3, 4, 5, 6].map((clipNum) => (
+        <Composition
+          key={`2d-${clipNum}`}
+          id={`DaduNati2DClip${clipNum}`}
+          component={DaduNati2DClip as unknown as React.FC<Record<string, unknown>>}
+          durationInFrames={300}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ clipNum }}
+        />
+      ))}
     </>
   );
 };
