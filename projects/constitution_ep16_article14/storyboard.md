@@ -1,0 +1,16 @@
+# Storyboard — Constitution Episode 16 (Article 14: কৃষক-শ্রমিকের মুক্তি)
+
+- **Format**: 9:16 Vertical (`1080x1920`), `30 fps`, `60s`
+- **Language**: Bangla only on screen (zero English text)
+- **Music**: Original synthesized soft instrumental (`hopeful`, key of G major, 90 bpm, `-30 dB` RMS, no vocals, seed 16)
+- **Voiceover**: None (`voice: null`, `sfx: []`) — strictly frame-synced to `constitution-ep16-article14.srt` so Bangla voiceover drops in cleanly later
+- **Series Continuity**: Same modern documentary palette as Episodes 11–15 — Deep Constitution Green (`#06543A`), Civic Emerald (`#009664`), Royal Blue (`#2E76D6`), Sovereign Gold (`#E29E22`), Warm Crimson Accent (`#E03E4A`), bright daylight ivory/sky backgrounds, green top caption plate, golden rays, `dissolve_zoom` transitions in 0.38–0.45s cue gaps, fade to white at end.
+
+| Cue | Time (SRT) | Frames | Caption (Verbatim) | Hero Visual & Motion | Prop Labels (Bangla) |
+|---|---|---|---|---|---|
+| 1 | `0:00.000–0:09.563` | 0–287 | `অনুচ্ছেদ ১৪` | 3D perspective Constitution book glides up and swings open to Part II (`দ্বিতীয় ভাগ`), glowing warm crimson-gold `অনুচ্ছেদ ১৪` pill & `কৃষক-শ্রমিকের মুক্তি` subtitle, 3 rising constitutional dots, radial golden rays & sparkles. | `দ্বিতীয় ভাগ`, `অনুচ্ছেদ ১৪`, `কৃষক-শ্রমিকের মুক্তি` |
+| 2 | `0:10.000–0:19.609` | 300–588 | `শোষণ থেকে মুক্তি` | Bright sunlit documentary diptych: Left panel shows a farmer working diligently in golden-green paddy fields (`মাঠে কৃষক`); Right panel shows a worker with helmet & tool working at a sunlit factory workbench with spinning golden gear (`কারখানায় শ্রমিক`); warm unity ribbon above. | `মাঠে কৃষক`, `কারখানায় শ্রমিক`, `মেহনতি মানুষের শ্রম` |
+| 3 | `0:20.000–0:29.595` | 600–888 | `পরিশ্রমের ন্যায্য ফল` | Farmer on left holding abundant golden rice sheaves, worker on right holding a gleaming hammer at equal height; central radiant golden harvest-and-Taka (`৳`) fruit-of-labour medallion streaming luminous golden arcs directly into their own hands. | `কৃষক`, `শ্রমিক`, `নিজের হাতে শ্রমের ফল`, `৳` |
+| 4 | `0:30.000–0:39.619` | 900–1189 | `শোষণ নয়` | 4 united workers & farmers standing calmly in sunlit plaza raising fair-wage placards (`ন্যায্য মজুরি`, `ন্যায্য দাম`); upper dark signs of exploitation (`কম মজুরি`, `অন্যায় দাম`) smoothly fade and dissolve away as a radiant golden sunrise ring illuminates a clean `ন্যায্য অধিকার` checkmark emblem. | `কম মজুরি`, `অন্যায় দাম`, `ন্যায্য মজুরি`, `ন্যায্য দাম`, `ন্যায্য অধিকার` |
+| 5 | `0:40.000–0:49.547` | 1200–1486 | `ন্যায্য মজুরি আর সম্মান` | Elevated Bangladesh State Crest (`রাষ্ট্র`) flanked by Law & Protection (`আইন ও সুরক্ষা`) and Balanced Justice Scales (`ন্যায়বিচার`) shining golden protective rays onto a farmer and worker standing tall at equal dignity on a level marble-gold platform. | `রাষ্ট্র`, `আইন ও সুরক্ষা`, `ন্যায়বিচার`, `রাষ্ট্রের সুরক্ষা ও সম্মান` |
+| 6 | `0:50.000–0:59.623` | 1500–1789 | `পরের পর্ব: অনুচ্ছেদ ১৫` | Iconic Bangladesh Constitution book (`সংবিধান`) resting majestically on a marble-and-gold pedestal at center, flanked proudly by the farmer (left, with rice sheaf) and worker (right, with helmet & hammer), bathed in golden rays & orbiting sparkles, fading smoothly to white. | `সংবিধান`, `কৃষক`, `শ্রমিক`, `মেহনতি মানুষের মুক্তি` |
