@@ -1,0 +1,16 @@
+# Storyboard — Constitution Episode 17 (Article 15: মৌলিক চাহিদা)
+
+- **Format**: 9:16 Vertical (`1080x1920`), `30 fps`, `60s`
+- **Language**: Bangla only on screen (zero English text)
+- **Music**: Original synthesized soft instrumental (`calm`, key of F major, 72 bpm, `-30 dB` RMS, no vocals, seed 17)
+- **Voiceover**: None (`voice: null`, `sfx: []`) — strictly frame-synced to `constitution-ep17-article15.srt` so Bangla voiceover drops in cleanly later
+- **Series Continuity**: Same modern documentary palette as Episodes 11–16 — Deep Constitution Green (`#06543A`), Civic Emerald (`#009664`), Royal Blue (`#2E76D6`), Sovereign Gold (`#E29E22`), Teal (`#0E928E`), Crimson (`#E03E4A`), bright daylight ivory/sky backgrounds, green top caption plate, golden rays, `dissolve_zoom` transitions in 0.39–0.41s cue gaps, fade to white at end.
+
+| Cue | Time (SRT) | Frames | Caption (Verbatim) | Hero Visual & Motion | Prop Labels (Bangla) |
+|---|---|---|---|---|---|
+| 1 | `0:00.000–0:09.605` | 0–288 | `অনুচ্ছেদ ১৫` | 3D perspective Constitution book glides up and swings open to Part II (`দ্বিতীয় ভাগ`), glowing royal-blue & gold `অনুচ্ছেদ ১৫` badge & `মৌলিক চাহিদা` subtitle, 5 colored basic-necessity dots rising as glints, radial golden rays. | `দ্বিতীয় ভাগ`, `অনুচ্ছেদ ১৫`, `মৌলিক চাহিদা` |
+| 2 | `0:10.000–0:19.596` | 300–588 | `জীবনযাত্রার মান` | Sunlit national growth panorama: golden paddy fields (`কৃষি`), modern factory with spinning gear & clean steam (`শিল্প`), and rising modern city towers (`আধুনিক শহর`), backed by animated ascending growth bars and a golden upward progress curve. | `কৃষি`, `শিল্প`, `আধুনিক শহর`, `পরিকল্পিত অর্থনৈতিক অগ্রগতি` |
+| 3 | `0:20.000–0:29.591` | 600–888 | `খাদ্য, বস্ত্র, বাসস্থান, শিক্ষা, চিকিৎসা` | Harmonious 2+3 grid of 5 custom illustrated necessity cards popping in narration order: Food (`খাদ্য`), Clothing (`বস্ত্র`), Home (`বাসস্থান`), Books/Education (`শিক্ষা`), and Hospital (`চিকিৎসা`), linked by a golden unity ring. | `খাদ্য`, `বস্ত্র`, `বাসস্থান`, `শিক্ষা`, `চিকিৎসা`, `পাঁচটি মৌলিক অধিকার` |
+| 4 | `0:30.000–0:39.606` | 900–1188 | `কাজের অধিকার, বিশ্রাম` | Two-beat sunlit documentary diptych: Left panel opens immediately showing professionals productively at work with fair wage (`কাজের অধিকার`); Right panel blooms smoothly mid-cue showing a smiling family resting and playing in a sunlit park (`বিশ্রাম ও বিনোদন`). | `কাজের অধিকার`, `বিশ্রাম ও বিনোদন`, `নিশ্চিত কাজ ও আনন্দময় অবসর` |
+| 5 | `0:40.000–0:49.604` | 1200–1488 | `সামাজিক নিরাপত্তা` | Elevated Bangladesh State Crest (`রাষ্ট্র`) paired with a sculpted golden protective helping hand shining warm shelter rays onto an elderly person (`প্রবীণ`), a dignified widow (`বিধবা`), and a smiling orphan child (`এতিম শিশু`) standing on a level marble-gold platform. | `রাষ্ট্র`, `অসহায়ের পাশে রাষ্ট্র`, `প্রবীণ`, `বিধবা`, `এতিম শিশু` |
+| 6 | `0:50.000–0:59.592` | 1500–1788 | `পরের পর্ব: অনুচ্ছেদ ১৬` | Iconic Constitution Book (`সংবিধান`) resting majestically on a fluted marble pedestal at center, framed by a symmetrical golden horseshoe arc of the 5 basic-necessity symbol medallions (`খাদ্য`, `বস্ত্র`, `বাসস্থান`, `শিক্ষা`, `চিকিৎসা`), orbiting sparkles & smooth fade to white. | `সংবিধান`, `খাদ্য`, `বস্ত্র`, `বাসস্থান`, `শিক্ষা`, `চিকিৎসা` |
