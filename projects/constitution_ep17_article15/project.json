@@ -22,7 +22,7 @@
     "level_db": -30,
     "seed": 17
   },
-  "voice": null,
+  "voice": "out/voice_full.wav",
   "sfx": [],
   "out": "c:/Users/mrashed21/Downloads/files/constitution_ep17_article15_visuals_9x16.mp4"
 }
