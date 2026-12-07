@@ -2,7 +2,10 @@
   "name": "constitution_ep16_article14",
   "genre": "educational",
   "mode": "animated",
-  "size": [1080, 1920],
+  "size": [
+    1080,
+    1920
+  ],
   "fps": 30,
   "duration": 60,
   "lang": "bn",
@@ -24,5 +27,5 @@
   },
   "voice": "out/voice_full.wav",
   "sfx": [],
-  "out": "c:/Users/mrashed21/Downloads/files/constitution_ep16_article14_visuals_9x16.mp4"
+  "out": "c:/Users/mrashed21/Downloads/files/video-generate/final-output/constitution_ep16_article14_visuals_9x16.mp4"
 }

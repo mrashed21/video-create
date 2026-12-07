@@ -2,7 +2,10 @@
   "name": "ahsan_manzil_ep03",
   "genre": "educational",
   "mode": "animated",
-  "size": [1080, 1920],
+  "size": [
+    1080,
+    1920
+  ],
   "fps": 30,
   "duration": 120,
   "lang": "bn",
@@ -25,5 +28,5 @@
   },
   "voice": "out/voice_full.wav",
   "sfx": [],
-  "out": "c:/Users/mrashed21/Downloads/files/ahsan_manzil_ep03_9x16.mp4"
+  "out": "c:/Users/mrashed21/Downloads/files/video-generate/final-output/ahsan_manzil_ep03_9x16.mp4"
 }

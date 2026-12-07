@@ -2,11 +2,23 @@
   "name": "robot_fuchka_20s",
   "genre": "funny",
   "mode": "animated",
-  "size": [1080, 1920],
+  "size": [
+    1080,
+    1920
+  ],
   "fps": 30,
   "duration": 20,
   "lang": "bn",
-  "cues": [[0.0, 9.6], [10.0, 19.6]],
+  "cues": [
+    [
+      0.0,
+      9.6
+    ],
+    [
+      10.0,
+      19.6
+    ]
+  ],
   "scenes": "scenes.py",
   "transition": "dissolve_zoom",
   "end": "white",
@@ -24,16 +36,52 @@
     "seed": 21
   },
   "sfx": [
-    {"t": 0.45, "kind": "pop", "gain": 0.75},
-    {"t": 2.35, "kind": "boing", "gain": 0.90},
-    {"t": 2.55, "kind": "zap", "gain": 0.55},
-    {"t": 4.10, "kind": "pop", "gain": 0.70},
-    {"t": 5.30, "kind": "pop", "gain": 0.70},
-    {"t": 10.30, "kind": "whoosh", "gain": 0.55},
-    {"t": 12.60, "kind": "pop", "gain": 0.75},
-    {"t": 13.20, "kind": "ding", "gain": 0.85},
-    {"t": 14.30, "kind": "chime", "gain": 0.85}
+    {
+      "t": 0.45,
+      "kind": "pop",
+      "gain": 0.75
+    },
+    {
+      "t": 2.35,
+      "kind": "boing",
+      "gain": 0.9
+    },
+    {
+      "t": 2.55,
+      "kind": "zap",
+      "gain": 0.55
+    },
+    {
+      "t": 4.1,
+      "kind": "pop",
+      "gain": 0.7
+    },
+    {
+      "t": 5.3,
+      "kind": "pop",
+      "gain": 0.7
+    },
+    {
+      "t": 10.3,
+      "kind": "whoosh",
+      "gain": 0.55
+    },
+    {
+      "t": 12.6,
+      "kind": "pop",
+      "gain": 0.75
+    },
+    {
+      "t": 13.2,
+      "kind": "ding",
+      "gain": 0.85
+    },
+    {
+      "t": 14.3,
+      "kind": "chime",
+      "gain": 0.85
+    }
   ],
   "voice": null,
-  "out": "c:/Users/mrashed21/Downloads/files/robot_fuchka_dhaka_20s_9x16.mp4"
+  "out": "c:/Users/mrashed21/Downloads/files/video-generate/final-output/robot_fuchka_dhaka_20s_9x16.mp4"
 }

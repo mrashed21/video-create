@@ -2,21 +2,51 @@
   "name": "vps_mail_server_90s",
   "genre": "tutorial",
   "mode": "animated",
-  "size": [1080, 1920],
+  "size": [
+    1080,
+    1920
+  ],
   "fps": 30,
   "duration": 90,
   "lang": "bn",
   "srt": "input.srt",
   "cues": [
-    [0.0, 9.6],
-    [10.0, 19.6],
-    [20.0, 29.6],
-    [30.0, 39.6],
-    [40.0, 49.6],
-    [50.0, 59.6],
-    [60.0, 69.6],
-    [70.0, 79.6],
-    [80.0, 89.6]
+    [
+      0.0,
+      9.6
+    ],
+    [
+      10.0,
+      19.6
+    ],
+    [
+      20.0,
+      29.6
+    ],
+    [
+      30.0,
+      39.6
+    ],
+    [
+      40.0,
+      49.6
+    ],
+    [
+      50.0,
+      59.6
+    ],
+    [
+      60.0,
+      69.6
+    ],
+    [
+      70.0,
+      79.6
+    ],
+    [
+      80.0,
+      89.6
+    ]
   ],
   "scenes": "scenes.py",
   "transition": "slide",
@@ -36,15 +66,51 @@
   },
   "voice": "voice_full_90s.wav",
   "sfx": [
-    {"t": 0.3, "kind": "whoosh", "gain": 0.72},
-    {"t": 10.3, "kind": "click", "gain": 0.75},
-    {"t": 20.3, "kind": "whoosh", "gain": 0.68},
-    {"t": 30.3, "kind": "pop", "gain": 0.75},
-    {"t": 40.3, "kind": "click", "gain": 0.75},
-    {"t": 50.3, "kind": "ding", "gain": 0.80},
-    {"t": 60.3, "kind": "pop", "gain": 0.80},
-    {"t": 70.3, "kind": "click", "gain": 0.75},
-    {"t": 80.3, "kind": "chime", "gain": 0.85}
+    {
+      "t": 0.3,
+      "kind": "whoosh",
+      "gain": 0.72
+    },
+    {
+      "t": 10.3,
+      "kind": "click",
+      "gain": 0.75
+    },
+    {
+      "t": 20.3,
+      "kind": "whoosh",
+      "gain": 0.68
+    },
+    {
+      "t": 30.3,
+      "kind": "pop",
+      "gain": 0.75
+    },
+    {
+      "t": 40.3,
+      "kind": "click",
+      "gain": 0.75
+    },
+    {
+      "t": 50.3,
+      "kind": "ding",
+      "gain": 0.8
+    },
+    {
+      "t": 60.3,
+      "kind": "pop",
+      "gain": 0.8
+    },
+    {
+      "t": 70.3,
+      "kind": "click",
+      "gain": 0.75
+    },
+    {
+      "t": 80.3,
+      "kind": "chime",
+      "gain": 0.85
+    }
   ],
-  "out": "C:/Users/mrashed21/Downloads/files/vps_mail_server_90s_final_9x16.mp4"
+  "out": "C:/Users/mrashed21/Downloads/files/video-generate/final-output/vps_mail_server_90s_final_9x16.mp4"
 }

@@ -2,7 +2,10 @@
   "name": "dhaka_ep01",
   "genre": "educational",
   "mode": "animated",
-  "size": [1080, 1920],
+  "size": [
+    1080,
+    1920
+  ],
   "fps": 30,
   "duration": 120,
   "lang": "bn",
@@ -25,5 +28,5 @@
   },
   "voice": "out/voice_full.wav",
   "sfx": [],
-  "out": "c:/Users/mrashed21/Downloads/files/dhaka_ep01_64districts_9x16.mp4"
+  "out": "c:/Users/mrashed21/Downloads/files/video-generate/final-output/dhaka_ep01_64districts_9x16.mp4"
 }
