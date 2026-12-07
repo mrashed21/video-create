@@ -1,0 +1,32 @@
+{
+  "name": "jatiya_sangsad_ep04",
+  "genre": "educational",
+  "mode": "animated",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "duration": 120,
+  "lang": "bn",
+  "srt": "input.srt",
+  "scenes": "scenes.py",
+  "quality": "best",
+  "tune": "film",
+  "transition": "dissolve_zoom",
+  "end": "white",
+  "post": {
+    "vignette": 0.08,
+    "grain": 1.1,
+    "scanlines": false
+  },
+  "music": {
+    "enabled": true,
+    "preset": "calm",
+    "level_db": -30,
+    "seed": 1982
+  },
+  "voice": "out/voice_full.wav",
+  "sfx": [],
+  "out": "d:/video-generate/final-output/বাংলাদেশের ৬৪ জেলা, পর্ব ৪, জাতীয় সংসদ ভবন, ঢাকা.mp4"
+}
