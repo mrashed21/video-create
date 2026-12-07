@@ -1,0 +1,29 @@
+{
+  "name": "constitution_ep18_article16",
+  "genre": "educational",
+  "mode": "animated",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 60,
+  "lang": "bn",
+  "srt": "input.srt",
+  "scenes": "scenes.py",
+  "quality": "best",
+  "tune": "film",
+  "transition": "dissolve_zoom",
+  "end": "white",
+  "post": {
+    "vignette": 0.075,
+    "grain": 1.1,
+    "scanlines": false
+  },
+  "music": {
+    "enabled": true,
+    "preset": "warm",
+    "level_db": -30,
+    "seed": 18
+  },
+  "voice": "out/voice_full.wav",
+  "sfx": [],
+  "out": "c:/Users/mrashed21/Downloads/files/constitution_ep18_article16_9x16.mp4"
+}
