@@ -47,6 +47,7 @@ CLI entry point: `python scripts/gv.py <command>` (works on Windows, Linux, macO
 4. Author `scenes.py` (animated) OR generate Veo clips into `clips/` (real).
 5. Preview frames (`gv.py preview NAME 1 0.5,2,4` and `gv.py frames NAME ...`).
 6. Render & verify (`gv.py all NAME`). For 3–5 min animated videos on slow CPUs, render in chunks (`--start 0 --end 60`, etc.) or use `colab_runner.ipynb`.
+7. **Mandatory Finalization (Compress → Final Output → Push to Panel)**: Run `C:\Users\mrashed21\AppData\Local\Python\bin\python.exe d:\video-generate\social-publisher\scripts\push-to-panel.py --video <rendered.mp4> --thumb <thumb.jpg> --final-name "<name>.mp4" --title "<title>" --action DRAFT` so the final video is FFmpeg-compressed (CRF 22, crisp 1080p, `+faststart`), saved cleanly into `d:\video-generate\final-output\`, and pushed to the Social Publisher panel (`https://www.rawdahfoods.me`).
 
 ## Reference Map
 - `references/engine-api.md` — Full Python API for all modules (`vc_core`, `vc_comedy`, `vc_robotics`, `vc_tutorial`, `vc_edu`, `vc_sfx`, `vc_stitch`)
