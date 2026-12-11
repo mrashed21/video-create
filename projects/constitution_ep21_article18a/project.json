@@ -1,0 +1,32 @@
+{
+  "name": "constitution_ep21_article18a",
+  "genre": "educational",
+  "mode": "animated",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "duration": 60,
+  "lang": "bn",
+  "srt": "input.srt",
+  "scenes": "scenes.py",
+  "quality": "best",
+  "tune": "film",
+  "transition": "dissolve_zoom",
+  "end": "white",
+  "post": {
+    "vignette": 0.065,
+    "grain": 1.0,
+    "scanlines": false
+  },
+  "music": {
+    "enabled": true,
+    "preset": "warm",
+    "level_db": -30,
+    "seed": 21
+  },
+  "voice": "out/voice_full.wav",
+  "sfx": [],
+  "out": "out/constitution_ep21_article18a_raw.mp4"
+}
