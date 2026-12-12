@@ -1,0 +1,32 @@
+{
+  "name": "constitution_ep23_article20",
+  "genre": "educational",
+  "mode": "animated",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "duration": 60,
+  "lang": "bn",
+  "srt": "input.srt",
+  "scenes": "scenes.py",
+  "quality": "best",
+  "tune": "film",
+  "transition": "dissolve_zoom",
+  "end": "white",
+  "post": {
+    "vignette": 0.06,
+    "grain": 0.9,
+    "scanlines": false
+  },
+  "music": {
+    "enabled": true,
+    "preset": "warm",
+    "level_db": -30,
+    "seed": 23
+  },
+  "voice": "out/voice_full.wav",
+  "sfx": [],
+  "out": "out/constitution_ep23_article20_raw.mp4"
+}
