@@ -6,6 +6,10 @@ import { RealAvatarShowcase } from './compositions/RealAvatarShowcase';
 import { DaduNatiClip, DaduNatiSaatjon60s } from './compositions/DaduNatiSaatjon3D';
 import { DaduNati2D60s, DaduNati2DClip } from './compositions/DaduNatiCartoon2D';
 import { DEFAULT_AUTO_DEMO_SPEC, UniversalAuto3D } from './compositions/UniversalAuto3D';
+import {
+  VictoryDayConstitution60s,
+  VictoryDayThumbnail,
+} from './compositions/VictoryDayConstitution60s';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
 export const RemotionRoot: React.FC = () => {
@@ -93,6 +97,22 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{ clipNum }}
         />
       ))}
+      <Composition
+        id="VictoryDayConstitution60s"
+        component={VictoryDayConstitution60s}
+        durationInFrames={1800}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="VictoryDayThumbnail"
+        component={VictoryDayThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
     </>
   );
 };
