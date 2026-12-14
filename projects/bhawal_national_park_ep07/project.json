@@ -1,0 +1,20 @@
+{
+  "name": "bhawal_national_park_ep07",
+  "genre": "educational",
+  "mode": "remotion",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 120,
+  "lang": "bn",
+  "srt": "input.srt",
+  "composition": "BhawalNationalPark120s",
+  "thumbnailComposition": "BhawalThumbnail",
+  "music": {
+    "enabled": true,
+    "preset": "calm",
+    "level_db": -26,
+    "seed": 1982
+  },
+  "out_video": "../../final-output/video/পাঁচ হাজার হেক্টর শালবন!.mp4",
+  "out_thumbnail": "../../final-output/thumbnail/পাঁচ হাজার হেক্টর শালবন!.jpg"
+}
