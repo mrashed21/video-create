@@ -19,6 +19,10 @@ import {
   SadarghatOldDhaka120s,
   SadarghatThumbnail,
 } from './compositions/SadarghatOldDhaka120s';
+import {
+  GazipurDistrict120s,
+  GazipurThumbnail,
+} from './compositions/GazipurDistrict120s';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
 export const RemotionRoot: React.FC = () => {
@@ -157,6 +161,22 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="SadarghatThumbnail"
         component={SadarghatThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="GazipurDistrict120s"
+        component={GazipurDistrict120s}
+        durationInFrames={3600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="GazipurThumbnail"
+        component={GazipurThumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}

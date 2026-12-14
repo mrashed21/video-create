@@ -1,0 +1,20 @@
+{
+  "name": "gazipur_district_ep06",
+  "genre": "educational",
+  "mode": "remotion",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 120,
+  "lang": "bn",
+  "srt": "input.srt",
+  "composition": "GazipurDistrict120s",
+  "thumbnailComposition": "GazipurThumbnail",
+  "music": {
+    "enabled": true,
+    "preset": "hopeful",
+    "level_db": -26,
+    "seed": 1984
+  },
+  "out_video": "../../final-output/video/শালবন আর পোশাক কারখানা!.mp4",
+  "out_thumbnail": "../../final-output/thumbnail/শালবন আর পোশাক কারখানা!.jpg"
+}
