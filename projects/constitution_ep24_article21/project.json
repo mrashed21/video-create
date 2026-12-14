@@ -1,0 +1,20 @@
+{
+  "name": "constitution_ep24_article21",
+  "genre": "educational",
+  "mode": "remotion",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 60,
+  "lang": "bn",
+  "srt": "input.srt",
+  "composition": "ConstitutionEp24Article21",
+  "thumbnailComposition": "ConstitutionEp24Thumbnail",
+  "music": {
+    "enabled": true,
+    "preset": "hopeful",
+    "level_db": -26,
+    "seed": 2124
+  },
+  "out_video": "../../final-output/video/শুধু অধিকার, কর্তব্য নয়.mp4",
+  "out_thumbnail": "../../final-output/thumbnail/শুধু অধিকার, কর্তব্য নয়.jpg"
+}

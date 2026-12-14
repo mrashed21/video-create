@@ -10,6 +10,11 @@ import {
   VictoryDayConstitution60s,
   VictoryDayThumbnail,
 } from './compositions/VictoryDayConstitution60s';
+import {
+  ConstitutionEp24Article21,
+  ConstitutionEp24BookEmbossed,
+  ConstitutionEp24Thumbnail,
+} from './compositions/ConstitutionEp24Article21';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
 export const RemotionRoot: React.FC = () => {
@@ -108,6 +113,30 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="VictoryDayThumbnail"
         component={VictoryDayThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ConstitutionEp24Article21"
+        component={ConstitutionEp24Article21}
+        durationInFrames={1800}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ConstitutionEp24Thumbnail"
+        component={ConstitutionEp24Thumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ConstitutionEp24BookEmbossed"
+        component={ConstitutionEp24BookEmbossed}
         durationInFrames={1}
         fps={30}
         width={1080}
