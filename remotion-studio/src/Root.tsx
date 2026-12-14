@@ -15,6 +15,10 @@ import {
   ConstitutionEp24BookEmbossed,
   ConstitutionEp24Thumbnail,
 } from './compositions/ConstitutionEp24Article21';
+import {
+  SadarghatOldDhaka120s,
+  SadarghatThumbnail,
+} from './compositions/SadarghatOldDhaka120s';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
 export const RemotionRoot: React.FC = () => {
@@ -137,6 +141,22 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="ConstitutionEp24BookEmbossed"
         component={ConstitutionEp24BookEmbossed}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="SadarghatOldDhaka120s"
+        component={SadarghatOldDhaka120s}
+        durationInFrames={3600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="SadarghatThumbnail"
+        component={SadarghatThumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}

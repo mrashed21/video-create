@@ -1,0 +1,20 @@
+{
+  "name": "sadarghat_old_dhaka_ep05",
+  "genre": "educational",
+  "mode": "remotion",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 120,
+  "lang": "bn",
+  "srt": "input.srt",
+  "composition": "SadarghatOldDhaka120s",
+  "thumbnailComposition": "SadarghatThumbnail",
+  "music": {
+    "enabled": true,
+    "preset": "warm",
+    "level_db": -26,
+    "seed": 1610
+  },
+  "out_video": "../../final-output/video/চারশো বছরের পুরান ঢাকা!.mp4",
+  "out_thumbnail": "../../final-output/thumbnail/চারশো বছরের পুরান ঢাকা!.jpg"
+}
