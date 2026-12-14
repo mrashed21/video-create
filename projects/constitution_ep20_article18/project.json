@@ -1,32 +1,20 @@
 {
   "name": "constitution_ep20_article18",
   "genre": "educational",
-  "mode": "animated",
-  "size": [
-    1080,
-    1920
-  ],
+  "mode": "remotion",
+  "size": [1080, 1920],
   "fps": 30,
   "duration": 60,
   "lang": "bn",
   "srt": "input.srt",
-  "scenes": "scenes.py",
-  "quality": "best",
-  "tune": "film",
-  "transition": "dissolve_zoom",
-  "end": "white",
-  "post": {
-    "vignette": 0.075,
-    "grain": 1.1,
-    "scanlines": false
-  },
+  "composition": "ConstitutionEp20Article18",
+  "thumbnailComposition": "ConstitutionEp20Thumbnail",
   "music": {
     "enabled": true,
-    "preset": "warm",
-    "level_db": -30,
-    "seed": 20
+    "preset": "calm",
+    "level_db": -26,
+    "seed": 2018
   },
-  "voice": "out/voice_full.wav",
-  "sfx": [],
-  "out": "c:/Users/mrashed21/Downloads/files/video-generate/final-output/অনুচ্ছেদ আঠারো, জনস্বাস্থ্য ও নৈতিকতা, সুস্থ সমাজের কথা.mp4"
+  "out_video": "../../final-output/video/সুস্থ সমাজের কথা.mp4",
+  "out_thumbnail": "../../final-output/thumbnail/সুস্থ সমাজের কথা.jpg"
 }
