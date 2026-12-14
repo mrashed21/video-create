@@ -31,6 +31,11 @@ import {
   SafariPark120s,
   SafariParkThumbnail,
 } from './compositions/SafariPark120s';
+import {
+  ConstitutionEp25Article22,
+  ConstitutionEp25BookEmbossed,
+  ConstitutionEp25Thumbnail,
+} from './compositions/ConstitutionEp25Article22';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
 export const RemotionRoot: React.FC = () => {
@@ -217,6 +222,30 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="SafariParkThumbnail"
         component={SafariParkThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ConstitutionEp25Article22"
+        component={ConstitutionEp25Article22}
+        durationInFrames={1800}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ConstitutionEp25BookEmbossed"
+        component={ConstitutionEp25BookEmbossed}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ConstitutionEp25Thumbnail"
+        component={ConstitutionEp25Thumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}

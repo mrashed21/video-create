@@ -1,0 +1,20 @@
+{
+  "name": "constitution_ep25_article22",
+  "genre": "educational",
+  "mode": "remotion",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 60,
+  "lang": "bn",
+  "srt": "input.srt",
+  "composition": "ConstitutionEp25Article22",
+  "thumbnailComposition": "ConstitutionEp25Thumbnail",
+  "music": {
+    "enabled": true,
+    "preset": "calm",
+    "level_db": -26,
+    "seed": 2007
+  },
+  "out_video": "../../final-output/video/বিচারক কার কথায় চলবে.mp4",
+  "out_thumbnail": "../../final-output/thumbnail/বিচারক কার কথায় চলবে.jpg"
+}
