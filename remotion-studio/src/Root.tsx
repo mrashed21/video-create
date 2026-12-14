@@ -27,6 +27,10 @@ import {
   BhawalNationalPark120s,
   BhawalThumbnail,
 } from './compositions/BhawalNationalPark120s';
+import {
+  SafariPark120s,
+  SafariParkThumbnail,
+} from './compositions/SafariPark120s';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
 export const RemotionRoot: React.FC = () => {
@@ -197,6 +201,22 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="BhawalThumbnail"
         component={BhawalThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="SafariPark120s"
+        component={SafariPark120s}
+        durationInFrames={3600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="SafariParkThumbnail"
+        component={SafariParkThumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}

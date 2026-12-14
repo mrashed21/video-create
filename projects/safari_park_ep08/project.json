@@ -1,0 +1,21 @@
+{
+  "name": "safari_park_ep08",
+  "genre": "educational",
+  "mode": "remotion",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 120,
+  "lang": "bn",
+  "post_date": "2026-12-17 evening",
+  "srt": "input.srt",
+  "composition": "SafariPark120s",
+  "thumbnailComposition": "SafariParkThumbnail",
+  "music": {
+    "enabled": true,
+    "preset": "hopeful",
+    "level_db": -26,
+    "seed": 2013
+  },
+  "out_video": "../../final-output/video/বাসের জানালায় বাঘ!.mp4",
+  "out_thumbnail": "../../final-output/thumbnail/বাসের জানালায় বাঘ!.jpg"
+}
