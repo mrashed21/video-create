@@ -44,6 +44,10 @@ import {
   NarayanganjThumbnail,
 } from './compositions/NarayanganjDistrict120s';
 import {
+  JatiyaSangsadPart2_120s,
+  JatiyaSangsadPart2Thumbnail,
+} from './compositions/JatiyaSangsadPart2_120s';
+import {
   ConstitutionEp25Article22,
   ConstitutionEp25BookEmbossed,
   ConstitutionEp25Thumbnail,
@@ -303,6 +307,22 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="NarayanganjThumbnail"
         component={NarayanganjThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="JatiyaSangsadPart2-120s"
+        component={JatiyaSangsadPart2_120s}
+        durationInFrames={3600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="JatiyaSangsadPart2Thumbnail"
+        component={JatiyaSangsadPart2Thumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}
