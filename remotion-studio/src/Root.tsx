@@ -40,6 +40,10 @@ import {
   NuhashPalliThumbnail,
 } from './compositions/NuhashPalli120s';
 import {
+  NarayanganjDistrict120s,
+  NarayanganjThumbnail,
+} from './compositions/NarayanganjDistrict120s';
+import {
   ConstitutionEp25Article22,
   ConstitutionEp25BookEmbossed,
   ConstitutionEp25Thumbnail,
@@ -278,6 +282,22 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="NuhashPalliThumbnail"
         component={NuhashPalliThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="NarayanganjDistrict120s"
+        component={NarayanganjDistrict120s}
+        durationInFrames={3600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="NarayanganjThumbnail"
+        component={NarayanganjThumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}
