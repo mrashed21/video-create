@@ -1,0 +1,20 @@
+{
+  "name": "constitution_ep27_article23a",
+  "genre": "educational",
+  "mode": "remotion",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 60,
+  "lang": "bn",
+  "srt": "input.srt",
+  "composition": "ConstitutionEp27Article23A",
+  "thumbnailComposition": "ConstitutionEp27Thumbnail",
+  "music": {
+    "enabled": true,
+    "preset": "calm",
+    "level_db": -26,
+    "seed": 20231
+  },
+  "out_video": "../../final-output/video/সবার সংস্কৃতি, সমান মূল্য.mp4",
+  "out_thumbnail": "../../final-output/thumbnail/সবার সংস্কৃতি, সমান মূল্য.jpg"
+}
