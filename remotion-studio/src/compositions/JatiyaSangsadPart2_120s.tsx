@@ -1623,50 +1623,51 @@ export const JatiyaSangsadPart2_120s: React.FC = () => {
   );
 };
 
-// Mandatory 1080x1920 Vertical JPG Thumbnail matching exact THUMBNAIL SPECS
+// Mandatory 1080x1920 Vertical JPG Thumbnail matching exact THUMBNAIL SPECS (Aerial Jatiya Sangsad & Lake)
 export const JatiyaSangsadPart2Thumbnail: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: '#0A1016',
+        backgroundColor: '#071014',
         fontFamily: "'Hind Siliguri', sans-serif",
       }}
     >
-      {/* Lower dark blurred backdrop derived from REAL Jatiya Sangsad Bhaban front photo */}
+      {/* Lower dark blurred backdrop derived from REAL aerial Jatiya Sangsad Bhaban photo */}
       <Img
-        src={staticFile('jsb-part2/parliament_front_vivid.jpg')}
+        src={staticFile('jsb-part2/parliament_aerial.jpg')}
         style={{
           position: 'absolute',
           inset: -40,
           width: 'calc(100% + 80px)',
           height: 'calc(100% + 80px)',
           objectFit: 'cover',
-          filter: 'blur(34px) brightness(0.24) saturate(1.15)',
+          objectPosition: '50% 45%',
+          filter: 'blur(34px) brightness(0.24) saturate(1.18)',
         }}
       />
 
-      {/* Upper half: REAL Wikimedia Commons front photo of Jatiya Sangsad Bhaban, cropped close, sharp & bright */}
+      {/* Upper half: REAL Wikimedia Commons aerial photo of Jatiya Sangsad Bhaban & lake, cropped close, sharp & bright */}
       <div
         style={{
           position: 'absolute',
           left: 0,
           right: 0,
           top: 0,
-          height: 1045,
+          height: 1080,
           overflow: 'hidden',
           WebkitMaskImage: 'linear-gradient(180deg, #000 0%, #000 76%, transparent 100%)',
           maskImage: 'linear-gradient(180deg, #000 0%, #000 76%, transparent 100%)',
         }}
       >
         <Img
-          src={staticFile('jsb-part2/parliament_front_vivid.jpg')}
+          src={staticFile('jsb-part2/parliament_aerial.jpg')}
           style={{
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            objectPosition: '50% 56%',
-            transform: 'scale(1.14) translateY(30px)',
-            filter: 'brightness(1.06) contrast(1.10) saturate(1.12)',
+            objectPosition: '50% 36%',
+            transform: 'scale(1.92) translateY(108px)',
+            filter: 'brightness(1.06) contrast(1.11) saturate(1.16)',
           }}
         />
       </div>
@@ -1675,7 +1676,7 @@ export const JatiyaSangsadPart2Thumbnail: React.FC = () => {
       <AbsoluteFill
         style={{
           background:
-            'linear-gradient(180deg, rgba(6, 12, 18, 0.48) 0%, rgba(6, 12, 18, 0.0) 15%, rgba(6, 12, 18, 0.0) 44%, rgba(6, 10, 14, 0.74) 60%, rgba(5, 7, 10, 0.92) 100%)',
+            'linear-gradient(180deg, rgba(6, 14, 18, 0.56) 0%, rgba(6, 14, 18, 0.0) 16%, rgba(6, 14, 18, 0.0) 45%, rgba(6, 10, 14, 0.74) 60%, rgba(5, 7, 10, 0.93) 100%)',
         }}
       />
 
