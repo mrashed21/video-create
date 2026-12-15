@@ -1,0 +1,20 @@
+{
+  "name": "constitution_ep26_article23",
+  "genre": "educational",
+  "mode": "remotion",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 60,
+  "lang": "bn",
+  "srt": "input.srt",
+  "composition": "ConstitutionEp26Article23",
+  "thumbnailComposition": "ConstitutionEp26Thumbnail",
+  "music": {
+    "enabled": true,
+    "preset": "calm",
+    "level_db": -26,
+    "seed": 2023
+  },
+  "out_video": "../../final-output/video/সংস্কৃতি ভুললে কী থাকে.mp4",
+  "out_thumbnail": "../../final-output/thumbnail/সংস্কৃতি ভুললে কী থাকে.jpg"
+}
