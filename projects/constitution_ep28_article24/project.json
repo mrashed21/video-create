@@ -1,0 +1,20 @@
+{
+  "name": "constitution_ep28_article24",
+  "genre": "educational",
+  "mode": "remotion",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 60,
+  "lang": "bn",
+  "srt": "input.srt",
+  "composition": "ConstitutionEp28Article24",
+  "thumbnailComposition": "ConstitutionEp28Thumbnail",
+  "music": {
+    "enabled": true,
+    "preset": "calm",
+    "level_db": -26,
+    "seed": 2024
+  },
+  "out_video": "../../final-output/video/শহীদ মিনার ভাঙলে কে ঠেকাবে.mp4",
+  "out_thumbnail": "../../final-output/thumbnail/শহীদ মিনার ভাঙলে কে ঠেকাবে.jpg"
+}

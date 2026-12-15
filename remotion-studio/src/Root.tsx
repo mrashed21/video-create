@@ -64,6 +64,11 @@ import {
   ConstitutionEp27OpenAmendmentBook,
   ConstitutionEp27Thumbnail,
 } from './compositions/ConstitutionEp27Article23A';
+import {
+  ConstitutionEp28Article24,
+  ConstitutionEp28BookEmbossed,
+  ConstitutionEp28Thumbnail,
+} from './compositions/ConstitutionEp28Article24';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
 export const RemotionRoot: React.FC = () => {
@@ -402,6 +407,30 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="ConstitutionEp27Thumbnail"
         component={ConstitutionEp27Thumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ConstitutionEp28Article24"
+        component={ConstitutionEp28Article24}
+        durationInFrames={1800}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ConstitutionEp28BookEmbossed"
+        component={ConstitutionEp28BookEmbossed}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="ConstitutionEp28Thumbnail"
+        component={ConstitutionEp28Thumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}
