@@ -1,0 +1,20 @@
+{
+  "name": "constitution_ep29_article25",
+  "genre": "educational",
+  "mode": "remotion",
+  "size": [1080, 1920],
+  "fps": 30,
+  "duration": 60,
+  "lang": "bn",
+  "srt": "input.srt",
+  "composition": "ConstitutionEp29Article25",
+  "thumbnailComposition": "ConstitutionEp29Thumbnail",
+  "music": {
+    "enabled": true,
+    "preset": "calm",
+    "level_db": -26,
+    "seed": 2025
+  },
+  "out_video": "../../final-output/video/অন্য দেশে নাক গলালে.mp4",
+  "out_thumbnail": "../../final-output/thumbnail/অন্য দেশে নাক গলালে.jpg"
+}
