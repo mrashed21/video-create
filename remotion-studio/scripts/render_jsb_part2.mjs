@@ -93,13 +93,17 @@ async function main() {
       process.stdout.write('ALL PREVIEW FRAMES RENDERED\n');
     }
 
-    if (mode === 'render') {
+    if (mode === 'render' || mode === 'test') {
       const videoComp = await selectComposition({
         serveUrl,
         id: 'JatiyaSangsadPart2-120s',
         puppeteerInstance: browser,
         timeoutInMilliseconds: 90000,
       });
+      const outVideo = mode === 'test'
+        ? path.join(OUT_DIR, 'jsb_part2_test_1s.mp4')
+        : path.join(OUT_DIR, 'jsb_part2_video_only.mp4');
+      const totalF = mode === 'test' ? 30 : 3600;
       const t0 = Date.now();
       let lastPct = -1;
       await renderMedia({
@@ -107,25 +111,26 @@ async function main() {
         serveUrl,
         codec: 'h264',
         pixelFormat: 'yuv420p',
+        colorSpace: 'bt709',
         crf: 16,
         imageFormat: 'jpeg',
-        jpegQuality: 92,
-        audioCodec: 'aac',
-        audioBitrate: '224k',
-        outputLocation: RAW_MP4,
+        jpegQuality: 94,
+        muted: true,
+        ...(mode === 'test' ? { frameRange: [0, 29] } : {}),
+        outputLocation: outVideo,
         puppeteerInstance: browser,
-        concurrency: 4,
+        concurrency: 5,
         timeoutInMilliseconds: 120000,
         onProgress: ({ progress, renderedFrames, encodedFrames }) => {
           const pct = Math.floor(progress * 100);
           if (pct >= lastPct + 10 || pct === 100) {
             lastPct = pct;
-            process.stdout.write(`Render: ${pct}% (rendered ${renderedFrames}/3600, encoded ${encodedFrames}/3600)\n`);
+            process.stdout.write(`Render: ${pct}% (rendered ${renderedFrames}/${totalF}, encoded ${encodedFrames}/${totalF})\n`);
           }
         },
       });
       const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
-      process.stdout.write(`FULL 120S RENDER DONE in ${elapsed}s -> ${RAW_MP4}\n`);
+      process.stdout.write(`VIDEO RENDER DONE in ${elapsed}s -> ${outVideo}\n`);
     }
   } finally {
     await browser.close({ silent: false });
