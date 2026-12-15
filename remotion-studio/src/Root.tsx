@@ -36,6 +36,10 @@ import {
   BhawalRajbariThumbnail,
 } from './compositions/BhawalRajbari120s';
 import {
+  NuhashPalli120s,
+  NuhashPalliThumbnail,
+} from './compositions/NuhashPalli120s';
+import {
   ConstitutionEp25Article22,
   ConstitutionEp25BookEmbossed,
   ConstitutionEp25Thumbnail,
@@ -258,6 +262,22 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="BhawalRajbariThumbnail"
         component={BhawalRajbariThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="NuhashPalli120s"
+        component={NuhashPalli120s}
+        durationInFrames={3600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="NuhashPalliThumbnail"
+        component={NuhashPalliThumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}
