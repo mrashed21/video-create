@@ -65,3 +65,11 @@ All coordinates are output frame pixels. `W, H, FPS` come from `project.json`. A
   `pop`, `whoosh`, `boing`, `ding`, `chime`, `buzzer`, `click`, `type`, `beep`, `servo`, `glitch`, `zap`.
 - **Transitions (`project.json -> transition`)**: `dissolve_zoom`, `fade`, `slide`, `wipe`, `punch_zoom`, `glitch`.
 - **Real Video Stitcher (`gv.py stitch`)**: Normalizes all clips to target `size` & `fps`, applies FFmpeg `xfade`, burns optional `.srt`, mixes music + SFX + voiceover with automatic sidechain ducking.
+
+## 8. `vc_heritage` — Heritage 3D (একটা ভবন, একাধিক জীবন)
+- `make_heritage_scenes(specs)` — one spec dict per SRT cue -> SCENES list. Keys: `era` (mughal/british/pakistan/bangladesh/present), `year`, `era_name`, `subtitle` (karaoke), `building` (fort/palace/hall/minar/station/bridge), `build` (from,to), `condition`, `camera` (orbit/zoom_in/zoom_out/pan/aerial/still), `headline`, `badge`, `focus`, `people`, `vehicle`, `seed`, `voice_frac`.
+- `HeritageScene` — base scene class (spec via class attr or constructor).
+- `Karaoke(text)` — word-by-word highlighted subtitle sprite, `render(p)`.
+- `year_label(year, era_name)` — big yellow year + era sprite.
+- `heritage_thumbnail(spec, headline, badge=None, path=None)` — 1080x1920 thumbnail.
+- Genre wiring: `gv.py init NAME --genre heritage` (cinematic music, dissolve_zoom, heritage templates). Guide: `references/heritage-guide.md`.

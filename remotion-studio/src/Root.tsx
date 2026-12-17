@@ -78,6 +78,10 @@ import {
   ConstitutionEp29BookEmbossed,
   ConstitutionEp29Thumbnail,
 } from './compositions/ConstitutionEp29Article25';
+import {
+  LalbaghHeritage3D,
+  LalbaghHeritage3DThumbnail,
+} from './compositions/LalbaghHeritage3D';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
 export const RemotionRoot: React.FC = () => {
@@ -480,6 +484,22 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="ConstitutionEp29Thumbnail"
         component={ConstitutionEp29Thumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="LalbaghHeritage3D"
+        component={LalbaghHeritage3D}
+        durationInFrames={3600}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="LalbaghHeritage3DThumbnail"
+        component={LalbaghHeritage3DThumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}

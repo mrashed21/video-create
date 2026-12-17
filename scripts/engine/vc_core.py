@@ -1,10 +1,15 @@
-import math, random
+import math, os, random, sys
+from pathlib import Path
+_DLL_DIRS = []
+if sys.platform == 'win32' and hasattr(os, 'add_dll_directory'):
+    for _d in (Path(__file__).resolve().parent.parent.parent / 'assets' / 'bin', Path(__file__).resolve().parent):
+        if _d.is_dir():
+            _DLL_DIRS.append(os.add_dll_directory(str(_d)))
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
 
 RES = getattr(Image, 'Resampling', Image)
 TR = getattr(Image, 'Transpose', Image)
-import os
 W = int(os.environ.get('VC_W', 1080)); H = int(os.environ.get('VC_H', 1920)); FPS = int(os.environ.get('VC_FPS', 30))
 UI = min(W, H) / 1080.0                 # design scale: sizes below are authored for a 1080-short-side frame
 MX, MY = int(round(W * 0.10)), int(round(H * 0.10))      # layer margins (camera room)

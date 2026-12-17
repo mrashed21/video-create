@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gemini Universal Video Studio CLI (gv.py)
-Supports 15s shorts up to 5-minute+ (300s+) videos in ANY genre (Funny, Educational, Robotic, Tutorial, Real/Veo).
+Supports 15s shorts up to 5-minute+ (300s+) videos in ANY genre (Funny, Educational, Robotic, Tutorial, Real/Veo, Heritage 3D building-history).
 Portable across Windows, Linux, macOS, and Google Colab.
 
 Usage: python scripts/gv.py <command> ...
@@ -26,6 +26,11 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
 ENGINE = ROOT / 'scripts' / 'engine'
 sys.path.insert(0, str(ENGINE))
+_DLL_DIRS = []
+if sys.platform == 'win32' and hasattr(os, 'add_dll_directory'):
+    for _d in (ROOT / 'assets' / 'bin', ENGINE):
+        if _d.is_dir():
+            _DLL_DIRS.append(os.add_dll_directory(str(_d)))
 WORK = Path(os.environ.get('GV_WORK', str(ROOT / 'projects')))
 
 GENRE_DEFAULTS = {
@@ -34,6 +39,7 @@ GENRE_DEFAULTS = {
     'robotic':     dict(transition='glitch',        music_preset='cyber', end='black', scanlines=True),
     'tutorial':    dict(transition='slide',         music_preset='lofi', end='white', scanlines=False),
     'real':        dict(transition='fade',          music_preset='cinematic', end='black', scanlines=False),
+    'heritage':    dict(transition='dissolve_zoom', music_preset='cinematic', end='black', scanlines=False),
 }
 
 DEFAULTS = dict(
@@ -185,9 +191,11 @@ def cmd_init(a):
         cfg['cues'] = [[round(s, 3), round(e, 3)] for s, e in vc_compose.auto_cues(n_sc, dur)]
     json.dump(cfg, open(proj / 'project.json', 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
     if a.mode == 'animated' and not (proj / 'scenes.py').exists():
-        shutil.copy(ROOT / 'assets' / 'scene_template.py', proj / 'scenes.py')
+        tpl = 'heritage_scene_template.py' if a.genre == 'heritage' else 'scene_template.py'
+        shutil.copy(ROOT / 'assets' / tpl, proj / 'scenes.py')
     if not (proj / 'storyboard.md').exists():
-        shutil.copy(ROOT / 'assets' / 'storyboard_template.md', proj / 'storyboard.md')
+        sb = 'heritage_storyboard_template.md' if a.genre == 'heritage' else 'storyboard_template.md'
+        shutil.copy(ROOT / 'assets' / sb, proj / 'storyboard.md')
     if a.mode == 'real' and not (proj / 'clips_plan.json').exists():
         import vc_stitch
         plan = vc_stitch.generate_veo_plan(dur, a.name, genre=a.genre, aspect=a.size)
@@ -341,7 +349,7 @@ def main():
     p = sp.add_parser('fonts'); p.add_argument('--lang', default='bn'); p.add_argument('--test'); p.set_defaults(f=cmd_fonts)
 
     p = sp.add_parser('init'); p.add_argument('name')
-    p.add_argument('--genre', choices=['educational', 'funny', 'robotic', 'tutorial', 'real'], default='educational')
+    p.add_argument('--genre', choices=['educational', 'funny', 'robotic', 'tutorial', 'real', 'heritage'], default='educational')
     p.add_argument('--mode', choices=['animated', 'real'], default='animated')
     p.add_argument('--size', default='vertical'); p.add_argument('--fps', type=int, default=30)
     p.add_argument('--duration', type=float, default=60); p.add_argument('--lang', default='bn')

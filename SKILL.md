@@ -1,6 +1,6 @@
 ---
 name: gemini-video-studio
-description: Create publish-ready videos (15 seconds to 5+ minutes) in any genre — Real/Veo cinematic footage, Funny/Comedy, Robotic/AI/Sci-Fi, Tutorial/How-To, and Educational explainers — in any language (Bangla, English, Hindi, Arabic, etc.) and aspect ratio (9:16, 16:9, 1:1, 4:5). Supports both full code-rendered motion graphics with synthesized music + SFX and Real-Video / Google Veo prompt planning + automated FFmpeg stitching with voiceover auto-ducking and subtitles.
+description: Create publish-ready videos (15 seconds to 5+ minutes) in any genre — Real/Veo cinematic footage, Funny/Comedy, Robotic/AI/Sci-Fi, Tutorial/How-To, Educational explainers, and Heritage 3D building-history reels (একটা ভবন, একাধিক জীবন: one building, many lives across eras) — in any language (Bangla, English, Hindi, Arabic, etc.) and aspect ratio (9:16, 16:9, 1:1, 4:5). Supports both full code-rendered motion graphics with synthesized music + SFX and Real-Video / Google Veo prompt planning + automated FFmpeg stitching with voiceover auto-ducking and subtitles.
 ---
 
 # Gemini Universal Video Studio
@@ -8,7 +8,7 @@ description: Create publish-ready videos (15 seconds to 5+ minutes) in any genre
 Portable, self-contained video creation system built for **Google Gemini** (Custom Gem, Antigravity local skill, and Google Colab).
 CLI entry point: `python scripts/gv.py <command>` (works on Windows, Linux, macOS, and Google Colab).
 
-## Three Production Modes (Auto-Routing Rule)
+## Four Production Modes (Auto-Routing Rule)
 
 1. **High-End Auto-3D Cinema Mode (`remotion-studio/`)** — **DEFAULT for Funny, Comedy, Emotional, Character & Story videos**:
    - Powered by **Remotion + Three.js + React Three Fiber** with **7 rigged 3D `.glb` characters** (`avatarsdk.glb`, `avaturn.glb`, `brunette.glb`, `Michelle.glb`, `Soldier.glb`, `Xbot.glb`, `RobotExpressive.glb`, plus `CuteRobot3D`), **12 real motion-capture `.glb` animations** (`walk`, `talk_explain`, `talk_discuss`, `talk_passionate`, `express_happy`, `express_laugh`, `express_wave`, `idle`, `dance`, `jog`), and **8 auto-selected 3D environments** (`dhaka_street`, `sunset_street`, `tech_studio`, `economy_market`, `constitution_hall`, `voting_booth`, `justice_court`, `policy_office`).
@@ -23,7 +23,12 @@ CLI entry point: `python scripts/gv.py <command>` (works on Windows, Linux, macO
      - `funny` -> `vc_comedy` (2D fallback when lightweight render is requested)
    - Built-in synthesized background music (`vc_audio`: 13 mood presets) + synthesized SFX (`vc_sfx`: 12 effects) + voiceover mixing (`--voice`).
 
-3. **Real Video / Veo Mode (`--mode real`, `gv.py`)** — For photorealistic/live-action videos from **15s to 5min+**:
+3. **Heritage 3D Mode (`--genre heritage`, `scripts/engine/vc_heritage.py`)** — **DEFAULT for building/place history, heritage, "একটা ভবন, একাধিক জীবন" topics** (fort, palace, hall, monument, station, bridge, flag, banknote):
+   - Code-drawn isometric/2.5D low-poly building that lives through eras: flag, clothing, vehicles, skyline and building condition change per era; construction build-up animation; big yellow year/era label at top; Bangla karaoke subtitles (word-by-word highlight); camera orbit/zoom/aerial.
+   - Formula (120s, 12 cues x 10s, 9:16): misconception-breaking hook -> era by era -> summary line ("একটা ভবন, চারটা জীবন") -> emotional close -> comment question. Author specs with `make_heritage_scenes([...])` (one dict per SRT cue). Guide: `references/heritage-guide.md`; topics: `references/heritage-topics.md`; sample: `projects/lalbagh_heritage/`.
+   - Honest limit: parameterized vector 2.5D, not true 3D/photoreal. Never copy another channel's script/shots; verify facts, disputed claims = "কথিত আছে".
+
+4. **Real Video / Veo Mode (`--mode real`, `gv.py`)** — For photorealistic/live-action videos from **15s to 5min+**:
    - Plan chapters and 6–8s shots with `gv.py plan --duration <sec> --topic "<topic>"`
    - Write Character Consistency Bible + Veo prompts (`references/veo-realvideo-guide.md`)
    - Put generated Veo clips or real footage into `clips/clip_01.mp4 ...`
@@ -41,7 +46,7 @@ CLI entry point: `python scripts/gv.py <command>` (works on Windows, Linux, macO
 ## Standard Workflow
 1. Check environment: `python scripts/gv.py doctor`
 2. Initialize project:
-   - Animated: `python scripts/gv.py init NAME --genre funny|robotic|tutorial|educational --duration 60 --size 9:16 --lang bn`
+   - Animated: `python scripts/gv.py init NAME --genre funny|robotic|tutorial|educational|heritage --duration 60 --size 9:16 --lang bn`
    - Real/Veo: `python scripts/gv.py init NAME --mode real --genre real --duration 180 --size 16:9 --lang bn`
 3. Write `storyboard.md` first (cues, captions, hero visuals, SFX moments).
 4. Author `scenes.py` (animated) OR generate Veo clips into `clips/` (real).
@@ -56,3 +61,5 @@ CLI entry point: `python scripts/gv.py <command>` (works on Windows, Linux, macO
 - `references/veo-realvideo-guide.md` — Making seamless 15s–5min Real Videos with Gemini + Veo
 - `references/workflow.md` — Complete CLI commands, `project.json` schema, and long-video tips
 - `references/quality-bar.md` & `references/troubleshooting.md` — QA checklist and fixes
+- `references/heritage-guide.md` — Heritage 3D mode: formula, scene spec, era system, karaoke
+- `references/heritage-topics.md` — Heritage topic bank with hook angles

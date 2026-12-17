@@ -1,0 +1,31 @@
+{
+  "name": "lalbagh_heritage",
+  "genre": "heritage",
+  "mode": "animated",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "lang": "bn",
+  "scenes": "scenes.py",
+  "quality": "standard",
+  "transition": "dissolve_zoom",
+  "end": "black",
+  "post": {
+    "vignette": 0.075,
+    "grain": 1.4,
+    "scanlines": false
+  },
+  "music": {
+    "enabled": true,
+    "preset": "cinematic",
+    "level_db": -30,
+    "seed": 1678
+  },
+  "voice": "out/voice_full.wav",
+  "sfx": [],
+  "duration": 120,
+  "srt": "input.srt",
+  "tune": "film"
+}

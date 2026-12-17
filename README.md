@@ -7,6 +7,7 @@
 - **Robotic / AI / Sci-Fi Mode**: মডুলার রোবট ক্যারেক্টার, সার্কিট ব্যাকগ্রাউন্ড, HUD/রাডার, নিউরাল নেটওয়ার্ক, গ্লিচ ট্রানজিশন, স্ক্যানলাইন, সাইবার মিউজিক ও SFX (`beep`, `servo`, `glitch`, `zap`)।
 - **Tutorial / How-To Mode**: মোবাইল/ব্রাউজার/টার্মিনাল মকআপ, অ্যানিমেটেড মাউস কার্সর + ক্লিক রিপল, কিবোর্ড কি-ক্যাপ, স্টেপ কার্ড, হাইলাইট রিং, লো-ফাই মিউজিক ও `click`/`ding` SFX।
 - **Educational / Explainer Mode (ডিফল্ট 2D ডকুমেন্টারি ইঞ্জিন — `gv.py`)**: সংবিধান, তথ্যচিত্র ও শিক্ষামূলক ভিডিওর জন্য আগের মতোই পরিচ্ছন্ন 2D ডকুমেন্টারি স্টাইল — হোয়াইটবোর্ড, সংবিধান বই, দাঁড়িপাল্লা, ভোটবাক্স, চার্ট/ইনফোগ্রাফিক, প্যারালাক্স ব্যাকগ্রাউন্ড ও অরিজিনাল মিউজিক।
+- **Heritage 3D Mode (`--genre heritage`)**: "একটা ভবন, একাধিক জীবন" — পরিচিত ভবন/জায়গার যুগে যুগে বদলে যাওয়া গল্প। Isometric 2.5D low-poly ভবন, যুগ অনুযায়ী পতাকা/পোশাক/যান বদল, উপরে বড় হলুদ বছর-label, নিচে karaoke subtitle, নির্মাণ build-up animation ও aerial শেষ দৃশ্য। ফর্মুলা: ভুল ধারণা ভাঙা হুক → যুগে যুগে গল্প → সারসংক্ষেপ → আবেগের শেষ → কমেন্ট প্রশ্ন (১২০ সেকেন্ড, 9:16)। গাইড: `references/heritage-guide.md`, টপিক: `references/heritage-topics.md`, sample: `projects/lalbagh_heritage/`।
 - **Funny / Story / Character 3D Mode (ডিফল্ট রিয়েল 3D স্টুডিও — `remotion-studio/`)**: ফানি, কমেডি, ইমোশনাল ও ক্যারেক্টার-ভিত্তিক ভিডিওর জন্য **Remotion + Three.js + React Three Fiber** — রিয়েল ৩ডি রিগড হিউম্যান (`.glb`), ১২টি রিয়েল মোক্যাপ মুভমেন্ট, ARKit ফেস এক্সপ্রেশন ও অটো-সিন ডিরেক্টর।
 
 ---
@@ -43,6 +44,8 @@
    - `references/design-system.md`
    - `references/scene-recipes.md`
    - `references/veo-realvideo-guide.md`
+   - `references/heritage-guide.md`
+   - `references/heritage-topics.md`
    - `references/workflow.md`
    - `assets/scene_template.py`
    - `scripts/gv.py`
@@ -55,6 +58,7 @@ Gem-এ গিয়ে যেকোনো ভাষায় (বাংলা বা 
 - *"৩ মিনিটের একটা Real Video বানাও (Veo Mode) — টপিক: ভবিষ্যতের স্মার্ট ঢাকা শহর"*
 - *"৯০ সেকেন্ডের একটা Python Tutorial ভিডিও বানাও 16:9 ফরম্যাটে"*
 - *"৫ মিনিটের একটা Robotic/AI Documentary বানাও"*
+- *"লালবাগ কেল্লা নিয়ে Heritage 3D ভিডিও বানাও — একটা ভবন, একাধিক জীবন"*
 
 ---
 
@@ -73,6 +77,14 @@ python scripts/gv.py all my_short
 python scripts/gv.py init my_real_vid --mode real --genre real --duration 180 --size 9:16 --lang bn
 # clips/ ফোল্ডারে Veo বা ক্যামেরার clip_01.mp4, clip_02.mp4 ... রাখুন
 python scripts/gv.py all my_real_vid
+```
+
+### Heritage 3D ভিডিও (ভবনের ইতিহাস):
+```bash
+python scripts/gv.py init lalbagh_heritage --genre heritage --duration 120 --size 9:16 --lang bn
+# projects/lalbagh_heritage/scenes.py-তে SPECS + input.srt সম্পাদনা করুন
+python scripts/gv.py frames lalbagh_heritage 5,25,55,95,115
+python scripts/gv.py all lalbagh_heritage
 ```
 
 ### High-End অটো-3D সিনেমা ভিডিও (Remotion + Three.js + Real Mocap):

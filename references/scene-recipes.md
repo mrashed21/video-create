@@ -59,3 +59,21 @@
 | Science / Process | `make_atom(phase=tl*0.5)` or interlocking `make_gear` + `make_arrow` | `whoosh` |
 | Key Points | `make_whiteboard(title=..., bullets=...)` + staggered reveal | `pop` |
 | Data Proof | `vc_charts.bar_chart` / `donut_chart` / `count_up` | `chime` |
+
+### Heritage 3D / Building History (`vc_heritage`)
+**Shot rule: change the scene every cue — never repeat a shot back-to-back.**
+| Beat | Shot + Visual Recipe | SFX |
+|---|---|---|
+| Hook (misconception) | `exterior_era`, present era, `headline`, camera `zoom_in`, year label "আজকের ঢাকা" | `whoosh` |
+| Founding / arrival | `riverfront` (boats, ghat) or `map_context` (district, pin, route) | `pop` |
+| Construction | `construction`, `build=(0.4, 0.75)`, scaffolding, workers, pulley crane | `pop` |
+| Key person / detail | `detail_closeup` (`variant='tomb'/'gate'/'dome'/'inscription'`) or `interior` (`variant='court'`) | `ding` |
+| Abandonment | `ruin_decay`, vines/rubble/crows, `condition='ruined'` | — |
+| City grows / renaming | `street_life`, era shops + crowd + vehicle, building behind | `whoosh` |
+| Conservation | `restoration`, scaffold, half-cleaned wall, sign board | `pop` |
+| Occupied / reused | `interior` (`variant='barracks'/'mosque'/'hall'`) | — |
+| Today | `museum_today` (cases, visitors) or `night_lights` (emotional beat) | `chime` |
+| Summary | `summary_montage`, era panels, "একটা ভবন, চারটা জীবন" | `chime` |
+| Comment question | `aerial_establishing` pull-back, badge + question year-label | `pop` |
+Era change also swaps flag/clothes/vehicle/skyline automatically via `era`.
+Full shot table: `references/heritage-guide.md`.

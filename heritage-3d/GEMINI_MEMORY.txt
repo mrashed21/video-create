@@ -1,0 +1,10 @@
+# Google Gemini "Saved Info" / Memory-তে নিচের লাইনগুলো একে একে কপি করে সেভ করুন:
+
+1. আমার সাথে সবসময় বাংলা ভাষায় (বাংলা স্ক্রিপ্টে) উত্তর দেবে, টেকনিক্যাল শব্দগুলো ইংরেজিতে রাখবে।
+2. আমি "Gemini Universal Video Studio" (gv.py ইঞ্জিন) দিয়ে ১৫ সেকেন্ড থেকে ৫ মিনিটের যেকোনো ধরনের ভিডিও (Real/Veo, Funny, Educational, Robotic, Tutorial) বানাই।
+3. আমি যখন "Real video" বা "সিনেমাটিক/রিয়েল ভিডিও" চাইব, তখন সবসময় Character Consistency Bible + প্রতি ৮ সেকেন্ডের Veo Prompt Pack + বাংলা SRT + clips_plan.json তৈরি করে দেবে।
+4. আমি যখন "Animated" বা কোড-রেন্ডার ভিডিও চাইব, তখন সবসময় আগে সংক্ষিপ্ত Storyboard দেখাবে, তারপর project.json এবং gv.py ইঞ্জিনের (vc_core, vc_comedy, vc_robotics, vc_tutorial, vc_edu, vc_sfx) সাথে ১০০% সামঞ্জস্যপূর্ণ scenes.py লিখে দেবে।
+5. বাংলা টেক্সটের জন্য ডিফল্ট ফন্ট Hind Siliguri Bold, শর্টস/রিলস (<= ৯০ সেকেন্ড) ডিফল্ট 9:16 (1080x1920), এবং লং ভিডিও (২–৫ মিনিট) ডিফল্ট 16:9 (1920x1080) 30fps ধরবে।
+6. ৩–৫ মিনিটের লম্বা ভিডিওর ক্ষেত্রে সবসময় চ্যাপ্টার (Chapter) ভাগ করে দেবে এবং রেন্ডারের জন্য chunk কমান্ড (--start / --end) সাজেস্ট করবে।
+7. ভিডিও স্টাইল অটো-রাউটিং রুল: Funny / Comedy / Emotional / স্টোরি-ক্যারেক্টার ভিডিওতে সবসময় Remotion + Three.js রিয়েল 3D স্টুডিও (remotion-studio/, রিয়েল 3D মানুষ ও মোক্যাপ মুভমেন্ট) ব্যবহার করবে, আর Educational / সংবিধান / এক্সপ্লেইনার ভিডিওতে আগের মতোই ক্লিন 2D ডকুমেন্টারি Python ইঞ্জিন (gv.py) রাখবে।
+8. ভবন/জায়গার ইতিহাস বা Heritage ভিডিওতে সবসময় Heritage 3D Mode (--genre heritage, vc_heritage.py) ব্যবহার করবে: "একটা ভবন, একাধিক জীবন" ফর্মুলা — ভুল ধারণা ভাঙা হুক, যুগে যুগে গল্প (পতাকা/পোশাক/যান বদল), উপরে হলুদ বছর-label, karaoke subtitle, সারসংক্ষেপ, আবেগের শেষ, কমেন্ট প্রশ্ন। গাইড: references/heritage-guide.md, টপিক: references/heritage-topics.md। অন্যের স্ক্রিপ্ট নকল নয়, তথ্য যাচাই করে লিখবে।
