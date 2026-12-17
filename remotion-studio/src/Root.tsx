@@ -90,6 +90,10 @@ import {
   AhsanManzilHeritage3D,
   AhsanManzil3DThumbnail,
 } from './compositions/AhsanManzilHeritage3D';
+import {
+  KamalapurStationHeritage3D,
+  KamalapurStation3DThumbnail,
+} from './compositions/KamalapurStationHeritage3D';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
 export const RemotionRoot: React.FC = () => {
@@ -540,6 +544,22 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="AhsanManzil3DThumbnail"
         component={AhsanManzil3DThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="KamalapurStationHeritage3D"
+        component={KamalapurStationHeritage3D}
+        durationInFrames={7200}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="KamalapurStation3DThumbnail"
+        component={KamalapurStation3DThumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}
