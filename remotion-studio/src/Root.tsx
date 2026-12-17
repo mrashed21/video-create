@@ -94,6 +94,10 @@ import {
   KamalapurStationHeritage3D,
   KamalapurStation3DThumbnail,
 } from './compositions/KamalapurStationHeritage3D';
+import {
+  HsiaTerminal3Heritage3D,
+  HsiaTerminal3DThumbnail,
+} from './compositions/HsiaTerminal3Heritage3D';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
 export const RemotionRoot: React.FC = () => {
@@ -560,6 +564,22 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="KamalapurStation3DThumbnail"
         component={KamalapurStation3DThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="HsiaTerminal3Heritage3D"
+        component={HsiaTerminal3Heritage3D}
+        durationInFrames={7200}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="HsiaTerminal3DThumbnail"
+        component={HsiaTerminal3DThumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}
