@@ -11,8 +11,10 @@ export interface HeritageOverlayProps {
   subtitle: string;
   headline?: string;
   badge?: string;
-  /** Optional 4-era active index (0..3) for Cue 11 montage timeline */
+  /** Optional 4-era active index (0..3) for montage timeline */
   montageActiveEra?: number;
+  /** Optional custom 4-era labels for montage timeline */
+  montageEras?: Array<{ yr: string; lbl: string }>;
 }
 
 const STROKE_SHADOW = [
@@ -56,6 +58,7 @@ export const HeritageOverlays: React.FC<HeritageOverlayProps> = ({
   headline,
   badge = 'একটা ভবন, একাধিক জীবন',
   montageActiveEra,
+  montageEras: montageErasProp,
 }) => {
   const { fps } = useVideoConfig();
   const localSec = cueFrame / fps;
@@ -105,9 +108,9 @@ export const HeritageOverlays: React.FC<HeritageOverlayProps> = ({
   }
 
   // Adaptive year font size so long Bangla headers never wrap awkwardly
-  const yearFontSize = year.length > 14 ? 64 : year.length > 10 ? 74 : 92;
+  const yearFontSize = year.length > 18 ? 56 : year.length > 14 ? 64 : year.length > 10 ? 74 : 92;
 
-  const montageEras = [
+  const montageEras = montageErasProp ?? [
     { yr: '১৬৭৮', lbl: 'মোগল' },
     { yr: '১৮৪৪', lbl: 'ব্রিটিশ' },
     { yr: '১৯৪৭', lbl: 'পাকিস্তান' },
@@ -190,17 +193,18 @@ export const HeritageOverlays: React.FC<HeritageOverlayProps> = ({
           </span>
         </div>
 
-        {/* 12-beat subtle progress bar */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        {/* Multi-beat subtle progress bar (auto-scales cleanly for 12 or 24 cues) */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: totalCues > 16 ? 4 : 6 }}>
           {Array.from({ length: totalCues }).map((_, idx) => {
             const active = idx === cueIndex;
             const past = idx < cueIndex;
+            const compact = totalCues > 16;
             return (
               <div
                 key={`step-${idx}`}
                 style={{
-                  width: active ? 22 : 10,
-                  height: 10,
+                  width: active ? (compact ? 18 : 22) : compact ? 7 : 10,
+                  height: compact ? 8 : 10,
                   borderRadius: 5,
                   background: active
                     ? '#FFD84A'
@@ -355,10 +359,10 @@ export const HeritageOverlays: React.FC<HeritageOverlayProps> = ({
       >
         <div
           style={{
-            maxWidth: 960,
+            maxWidth: 970,
             textAlign: 'center',
             lineHeight: 1.32,
-            fontSize: 44,
+            fontSize: subtitle.length > 105 ? 40 : 44,
             fontWeight: 700,
             textShadow: SUB_SHADOW,
           }}
