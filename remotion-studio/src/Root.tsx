@@ -98,6 +98,10 @@ import {
   HsiaTerminal3Heritage3D,
   HsiaTerminal3DThumbnail,
 } from './compositions/HsiaTerminal3Heritage3D';
+import {
+  PadmaBridgeHeritage3D,
+  PadmaBridge3DThumbnail,
+} from './compositions/PadmaBridgeHeritage3D';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
 export const RemotionRoot: React.FC = () => {
@@ -580,6 +584,22 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="HsiaTerminal3DThumbnail"
         component={HsiaTerminal3DThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PadmaBridgeHeritage3D"
+        component={PadmaBridgeHeritage3D}
+        durationInFrames={7200}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="PadmaBridge3DThumbnail"
+        component={PadmaBridge3DThumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}
