@@ -86,6 +86,10 @@ import {
   CurzonHallHeritage3D,
   CurzonHall3DThumbnail,
 } from './compositions/CurzonHallHeritage3D';
+import {
+  AhsanManzilHeritage3D,
+  AhsanManzil3DThumbnail,
+} from './compositions/AhsanManzilHeritage3D';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
 export const RemotionRoot: React.FC = () => {
@@ -520,6 +524,22 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="CurzonHall3DThumbnail"
         component={CurzonHall3DThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="AhsanManzilHeritage3D"
+        component={AhsanManzilHeritage3D}
+        durationInFrames={7200}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="AhsanManzil3DThumbnail"
+        component={AhsanManzil3DThumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}

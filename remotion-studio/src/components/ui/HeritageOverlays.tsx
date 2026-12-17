@@ -311,7 +311,7 @@ export const HeritageOverlays: React.FC<HeritageOverlayProps> = ({
                 key={item.yr}
                 style={{
                   flex: 1,
-                  padding: '12px 10px',
+                  padding: montageEras.length >= 5 ? '10px 6px' : '12px 10px',
                   borderRadius: 16,
                   background: isActive ? 'rgba(255, 216, 74, 0.94)' : 'rgba(15, 20, 22, 0.68)',
                   border: isActive ? '2.5px solid #FFFFFF' : '1.5px solid rgba(255,255,255,0.28)',
@@ -322,7 +322,7 @@ export const HeritageOverlays: React.FC<HeritageOverlayProps> = ({
               >
                 <div
                   style={{
-                    fontSize: 30,
+                    fontSize: montageEras.length >= 5 ? 25 : 30,
                     fontWeight: 700,
                     color: isActive ? '#17140f' : '#FFD84A',
                     lineHeight: 1.1,
@@ -332,7 +332,7 @@ export const HeritageOverlays: React.FC<HeritageOverlayProps> = ({
                 </div>
                 <div
                   style={{
-                    fontSize: 22,
+                    fontSize: montageEras.length >= 5 ? 18 : 22,
                     fontWeight: 700,
                     color: isActive ? '#1e1a14' : '#F3F4F6',
                     marginTop: 2,
