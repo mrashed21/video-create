@@ -13,18 +13,18 @@ const ShowcaseCam: React.FC<{ sceneIdx: number; localT: number }> = ({ sceneIdx,
   const { camera } = useThree();
   if (sceneIdx === 0) {
     // Outfits Lineup Close-Up Orbit
-    const ang = -0.35 + (localT / 4) * 0.7;
-    camera.position.set(Math.sin(ang) * 4.6, 1.55, Math.cos(ang) * 4.6);
-    camera.lookAt(0, 1.0, 0);
+    const ang = -0.25 + (localT / 4) * 0.5;
+    camera.position.set(Math.sin(ang) * 5.8, 1.48, Math.cos(ang) * 5.8);
+    camera.lookAt(0, 0.94, 0);
   } else if (sceneIdx === 1) {
     // Side-Profile Biomechanical Walk Gait Inspection (knees, ankles, elbows, counter-rotation!)
-    camera.position.set(-0.2, 1.25, 3.6);
-    camera.lookAt(0, 0.95, 0);
+    camera.position.set(0.0, 1.15, 4.4);
+    camera.lookAt(0, 0.88, 0);
   } else {
     // Expressive Actions: Talk, Handshake, Work, Wave, Sit
-    const ang = -0.25 + (localT / 4) * 0.5;
-    camera.position.set(Math.sin(ang) * 4.9, 1.65, Math.cos(ang) * 4.9);
-    camera.lookAt(0, 1.0, 0);
+    const ang = -0.2 + (localT / 4) * 0.4;
+    camera.position.set(Math.sin(ang) * 6.0, 1.5, Math.cos(ang) * 6.0);
+    camera.lookAt(0, 0.92, 0);
   }
   if (camera instanceof THREE.PerspectiveCamera) {
     camera.fov = 42;

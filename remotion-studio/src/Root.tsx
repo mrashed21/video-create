@@ -109,6 +109,11 @@ import {
 } from './compositions/RooppurNuclearHeritage3D';
 import { HeritagePersonShowcase3D } from './compositions/HeritagePersonShowcase3D';
 import {
+  DhakaMetroHeritage3D,
+  DhakaMetroShorts3D,
+  DhakaMetro3DThumbnail,
+} from './compositions/DhakaMetroHeritage3D';
+import {
   TomorrowVsToday3D,
   TomorrowVsTodayThumbnail,
 } from './compositions/TomorrowVsToday3D';
@@ -643,6 +648,30 @@ export const RemotionRoot: React.FC = () => {
         id="HeritagePersonShowcase3D"
         component={HeritagePersonShowcase3D}
         durationInFrames={360}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="DhakaMetroHeritage3D"
+        component={DhakaMetroHeritage3D}
+        durationInFrames={7200}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="DhakaMetroShorts3D"
+        component={DhakaMetroShorts3D}
+        durationInFrames={5100}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="DhakaMetro3DThumbnail"
+        component={DhakaMetro3DThumbnail}
+        durationInFrames={1}
         fps={30}
         width={1080}
         height={1920}
