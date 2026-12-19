@@ -103,6 +103,11 @@ import {
   PadmaBridge3DThumbnail,
 } from './compositions/PadmaBridgeHeritage3D';
 import {
+  RooppurNuclearHeritage3D,
+  RooppurNuclearShorts3D,
+  RooppurNuclear3DThumbnail,
+} from './compositions/RooppurNuclearHeritage3D';
+import {
   TomorrowVsToday3D,
   TomorrowVsTodayThumbnail,
 } from './compositions/TomorrowVsToday3D';
@@ -604,6 +609,30 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="PadmaBridge3DThumbnail"
         component={PadmaBridge3DThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="RooppurNuclearHeritage3D"
+        component={RooppurNuclearHeritage3D}
+        durationInFrames={7200}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="RooppurNuclearShorts3D"
+        component={RooppurNuclearShorts3D}
+        durationInFrames={5100}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="RooppurNuclear3DThumbnail"
+        component={RooppurNuclear3DThumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}
