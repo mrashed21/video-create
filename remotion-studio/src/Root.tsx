@@ -102,6 +102,10 @@ import {
   PadmaBridgeHeritage3D,
   PadmaBridge3DThumbnail,
 } from './compositions/PadmaBridgeHeritage3D';
+import {
+  TomorrowVsToday3D,
+  TomorrowVsTodayThumbnail,
+} from './compositions/TomorrowVsToday3D';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
 export const RemotionRoot: React.FC = () => {
@@ -600,6 +604,22 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="PadmaBridge3DThumbnail"
         component={PadmaBridge3DThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="TomorrowVsToday3D"
+        component={TomorrowVsToday3D}
+        durationInFrames={1200}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="TomorrowVsTodayThumbnail"
+        component={TomorrowVsTodayThumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}
