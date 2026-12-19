@@ -117,6 +117,10 @@ import {
   TomorrowVsToday3D,
   TomorrowVsTodayThumbnail,
 } from './compositions/TomorrowVsToday3D';
+import {
+  UnseenTears3D,
+  UnseenTearsThumbnail,
+} from './compositions/UnseenTears3D';
 import { AutoVideoSpec, directVideoSpec } from './director/autoDirector';
 
 export const RemotionRoot: React.FC = () => {
@@ -687,6 +691,22 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="TomorrowVsTodayThumbnail"
         component={TomorrowVsTodayThumbnail}
+        durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="UnseenTears3D"
+        component={UnseenTears3D}
+        durationInFrames={840}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="UnseenTearsThumbnail"
+        component={UnseenTearsThumbnail}
         durationInFrames={1}
         fps={30}
         width={1080}
