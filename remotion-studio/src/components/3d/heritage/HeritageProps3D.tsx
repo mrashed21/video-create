@@ -7,6 +7,20 @@ import {
   getSkylineBuildingTexture,
   getWaterBumpTexture,
 } from './heritageTextures';
+import {
+  HeritagePerson3DProps,
+  HeritagePersonAction,
+  HeritagePersonHat,
+  HeritagePersonOutfit,
+  RealisticHeritagePerson3D,
+} from './RealisticHeritagePerson3D';
+
+export type {
+  HeritagePerson3DProps,
+  HeritagePersonAction,
+  HeritagePersonHat,
+  HeritagePersonOutfit,
+};
 
 export interface EraMoodConfig {
   skyTop: string;
@@ -268,130 +282,11 @@ export const HeritageSkyAndLights: React.FC<{
 };
 
 /**
- * Stylized 3D Architectural Figure (Demo 1 & 2 faceless smooth mannequin aesthetic).
- * Supports walking visitors, head-basket brick workers (Demo 1!), guards, and uniformed police.
+ * Upgraded Photoreal-Leaning Articulated PBR 3D Human Character (drop-in replacement for legacy mannequin).
+ * Features multi-joint hips/knees/ankles/shoes, counter-rotating pelvis/torso, breathing, elbows/hands,
+ * sculpted blinking face & hair, Bangladeshi/historical outfits, and biomechanical movements.
  */
-export const HeritagePerson3D: React.FC<{
-  position: [number, number, number];
-  rotationY?: number;
-  shirtColor?: string;
-  lowerColor?: string;
-  skinColor?: string;
-  t: number;
-  phase?: number;
-  walking?: boolean;
-  carryingBricks?: boolean;
-  hat?: 'none' | 'turban' | 'cap' | 'colonial';
-  scale?: number;
-}> = ({
-  position,
-  rotationY = 0,
-  shirtColor = '#ebe6dc',
-  lowerColor = '#cfc8bc',
-  skinColor = '#d2b49c',
-  t,
-  phase = 0,
-  walking = true,
-  carryingBricks = false,
-  hat = 'none',
-  scale = 1,
-}) => {
-  const stride = walking ? Math.sin(t * 5.2 + phase) : 0;
-  const bob = walking ? Math.abs(Math.cos(t * 5.2 + phase)) * 0.045 : 0;
-
-  return (
-    <group position={[position[0], position[1] + bob, position[2]]} rotation={[0, rotationY, 0]} scale={[scale, scale, scale]}>
-      {/* Legs */}
-      <mesh castShadow position={[-0.11, 0.42, stride * 0.14]} rotation={[stride * 0.45, 0, 0]}>
-        <cylinderGeometry args={[0.075, 0.065, 0.82, 8]} />
-        <meshStandardMaterial color={lowerColor} roughness={0.82} />
-      </mesh>
-      <mesh castShadow position={[0.11, 0.42, -stride * 0.14]} rotation={[-stride * 0.45, 0, 0]}>
-        <cylinderGeometry args={[0.075, 0.065, 0.82, 8]} />
-        <meshStandardMaterial color={lowerColor} roughness={0.82} />
-      </mesh>
-      {/* Torso / Panjabi / Kurta */}
-      <mesh castShadow position={[0, 1.05, 0]}>
-        <cylinderGeometry args={[0.18, 0.24, 0.72, 10]} />
-        <meshStandardMaterial color={shirtColor} roughness={0.78} />
-      </mesh>
-      {/* Head */}
-      <mesh castShadow position={[0, 1.56, 0]}>
-        <sphereGeometry args={[0.155, 12, 12]} />
-        <meshStandardMaterial color={skinColor} roughness={0.72} />
-      </mesh>
-      {/* Headgear by era */}
-      {hat === 'turban' && (
-        <mesh castShadow position={[0, 1.67, 0]}>
-          <cylinderGeometry args={[0.17, 0.15, 0.12, 10]} />
-          <meshStandardMaterial color="#f0e8d6" roughness={0.8} />
-        </mesh>
-      )}
-      {hat === 'cap' && (
-        <group position={[0, 1.68, 0]}>
-          <mesh castShadow>
-            <cylinderGeometry args={[0.16, 0.16, 0.09, 10]} />
-            <meshStandardMaterial color="#3c4638" roughness={0.75} />
-          </mesh>
-          <mesh castShadow position={[0, -0.02, 0.11]}>
-            <boxGeometry args={[0.18, 0.025, 0.14]} />
-            <meshStandardMaterial color="#232822" roughness={0.6} />
-          </mesh>
-        </group>
-      )}
-      {hat === 'colonial' && (
-        <group position={[0, 1.67, 0]}>
-          <mesh castShadow>
-            <cylinderGeometry args={[0.24, 0.26, 0.04, 12]} />
-            <meshStandardMaterial color="#e6dec8" roughness={0.75} />
-          </mesh>
-          <mesh castShadow position={[0, 0.07, 0]}>
-            <sphereGeometry args={[0.15, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2]} />
-            <meshStandardMaterial color="#e6dec8" roughness={0.75} />
-          </mesh>
-        </group>
-      )}
-
-      {/* Arms (raised holding brick tray if worker, else gentle walking swing) */}
-      {carryingBricks ? (
-        <>
-          <mesh castShadow position={[-0.24, 1.48, 0.06]} rotation={[0.25, 0, -0.35]}>
-            <cylinderGeometry args={[0.055, 0.05, 0.56, 8]} />
-            <meshStandardMaterial color={skinColor} roughness={0.75} />
-          </mesh>
-          <mesh castShadow position={[0.24, 1.48, 0.06]} rotation={[0.25, 0, 0.35]}>
-            <cylinderGeometry args={[0.055, 0.05, 0.56, 8]} />
-            <meshStandardMaterial color={skinColor} roughness={0.75} />
-          </mesh>
-          {/* Shallow basket + red bricks on head (directly inspired by Demo 1 hi_1.jpg!) */}
-          <mesh castShadow position={[0, 1.76, 0]}>
-            <cylinderGeometry args={[0.28, 0.18, 0.12, 12]} />
-            <meshStandardMaterial color="#7b5a3c" roughness={0.88} />
-          </mesh>
-          <mesh castShadow position={[-0.06, 1.86, 0]}>
-            <boxGeometry args={[0.16, 0.1, 0.24]} />
-            <meshStandardMaterial color="#a64b34" roughness={0.88} />
-          </mesh>
-          <mesh castShadow position={[0.09, 1.85, 0.03]}>
-            <boxGeometry args={[0.14, 0.09, 0.2]} />
-            <meshStandardMaterial color="#913d28" roughness={0.88} />
-          </mesh>
-        </>
-      ) : (
-        <>
-          <mesh castShadow position={[-0.25, 1.02, -stride * 0.12]} rotation={[-stride * 0.45, 0, 0.08]}>
-            <cylinderGeometry args={[0.055, 0.05, 0.62, 8]} />
-            <meshStandardMaterial color={shirtColor} roughness={0.78} />
-          </mesh>
-          <mesh castShadow position={[0.25, 1.02, stride * 0.12]} rotation={[stride * 0.45, 0, -0.08]}>
-            <cylinderGeometry args={[0.055, 0.05, 0.62, 8]} />
-            <meshStandardMaterial color={shirtColor} roughness={0.78} />
-          </mesh>
-        </>
-      )}
-    </group>
-  );
-};
+export const HeritagePerson3D: React.FC<HeritagePerson3DProps> = RealisticHeritagePerson3D;
 
 /**
  * Iconic 3D Royal Palm / Coconut Tree (Demo 1 & 2 hero foliage!).

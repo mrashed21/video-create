@@ -107,6 +107,7 @@ import {
   RooppurNuclearShorts3D,
   RooppurNuclear3DThumbnail,
 } from './compositions/RooppurNuclearHeritage3D';
+import { HeritagePersonShowcase3D } from './compositions/HeritagePersonShowcase3D';
 import {
   TomorrowVsToday3D,
   TomorrowVsTodayThumbnail,
@@ -634,6 +635,14 @@ export const RemotionRoot: React.FC = () => {
         id="RooppurNuclear3DThumbnail"
         component={RooppurNuclear3DThumbnail}
         durationInFrames={1}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="HeritagePersonShowcase3D"
+        component={HeritagePersonShowcase3D}
+        durationInFrames={360}
         fps={30}
         width={1080}
         height={1920}

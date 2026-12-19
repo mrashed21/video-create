@@ -13,28 +13,55 @@ import {
   getFoundationStoneTexture,
   getJaliTexture,
 } from './curzonTextures';
-import { EraMoodConfig, HeritagePerson3D, PalmTree3D } from './HeritageProps3D';
+import {
+  EraMoodConfig,
+  HeritagePerson3D,
+  HeritagePersonAction,
+  HeritagePersonHat,
+  HeritagePersonOutfit,
+  PalmTree3D,
+} from './HeritageProps3D';
 
 export const StylizedPerson3D: React.FC<{
   position: [number, number, number];
   rotationY?: number;
   shirtColor?: string;
   pantsColor?: string;
+  skinColor?: string;
+  hairColor?: string;
+  accentColor?: string;
   walkPhase?: number;
+  t?: number;
   carryingBrick?: boolean;
-  hat?: boolean | 'none' | 'turban' | 'cap' | 'colonial';
+  action?: HeritagePersonAction;
+  outfit?: HeritagePersonOutfit;
+  gender?: 'male' | 'female';
+  hat?: boolean | HeritagePersonHat;
+  masked?: boolean;
+  headYaw?: number;
+  headPitch?: number;
   scale?: number;
 }> = ({
   position,
   rotationY = 0,
   shirtColor = '#ebe6dc',
   pantsColor = '#334155',
+  skinColor,
+  hairColor,
+  accentColor,
   walkPhase = 0,
+  t,
   carryingBrick = false,
+  action = 'auto',
+  outfit = 'casual',
+  gender,
   hat = false,
+  masked = false,
+  headYaw = 0,
+  headPitch = 0,
   scale = 1,
 }) => {
-  const hatMode: 'none' | 'turban' | 'cap' | 'colonial' =
+  const hatMode: HeritagePersonHat =
     typeof hat === 'string' ? hat : hat ? 'colonial' : 'none';
   return (
     <HeritagePerson3D
@@ -42,10 +69,19 @@ export const StylizedPerson3D: React.FC<{
       rotationY={rotationY}
       shirtColor={shirtColor}
       lowerColor={pantsColor}
-      t={walkPhase / 5.2}
+      skinColor={skinColor}
+      hairColor={hairColor}
+      accentColor={accentColor}
+      t={t !== undefined ? t : walkPhase / 5.4}
       walking={walkPhase > 0}
       carryingBricks={carryingBrick}
+      action={action}
+      outfit={outfit}
+      gender={gender}
       hat={hatMode}
+      masked={masked}
+      headYaw={headYaw}
+      headPitch={headPitch}
       scale={scale}
     />
   );
